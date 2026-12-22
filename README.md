@@ -1,49 +1,31 @@
-# Portfólio – Rúbia Raquel Dantas Roque
+# Portfólio de Rúbia Dantas
 
-Portfólio profissional e acadêmico de **Rúbia Raquel Dantas Roque**, Mestra em Educação Especial pela UFRN, pesquisadora, gestora pública e assessora em educação especial inclusiva.
+Site de apresentação profissional e acadêmica com conteúdo publicado no Supabase. A página pública usa o visual de `modelo.html` e tem `index.html` como entrada.
 
-## Estrutura
+## Executar localmente
 
+Sirva a raiz do repositório por HTTP. Com Python instalado, rode:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
 ```
-├── index.html   # Página principal (HTML semântico e acessível)
-├── styles.css   # Estilos responsivos com modo escuro/claro
-├── script.js    # Interatividade: menu mobile, alternância de tema, botão voltar ao topo
-└── README.md    # Este arquivo
-```
 
-## Seções do Portfólio
+Abra [o portfólio local](http://localhost:8000). O site consulta a Data API do projeto `rubia-portifolio` usando a URL e a chave publicável em `portfolio-dados.js`.
 
-- **Hero** – painel editorial com marca RD, grafismos próprios, credenciais e espaço para foto sem fundo
-- **Sobre** – composição alternada de foto e texto, resumo profissional e indicadores de carreira
-- **Soluções** – palestras, workshops, cursos, consultoria e mentoria
-- **Diferenciais** – experiência, personalização, políticas públicas e acompanhamento
-- **Formação Acadêmica** – Mestrado, 4 especializações e graduação em Pedagogia
-- **Atuação Profissional** – cargos e funções de destaque
-- **Pesquisa** – linha de pesquisa, 3 projetos em andamento e áreas de interesse
-- **Publicações** – livro, capítulos, artigo e trabalhos em congressos
-- **Acessibilidade & Inclusão** – competências e compromissos com a educação inclusiva
-- **Contato** – WhatsApp com mensagem pronta e links para Lattes / ORCID
+Para publicar, sirva `index.html`, `portfolio.js`, `portfolio-dados.js` e `assets/`. A pasta `supabase/` contém migrações e a carga inicial destinada ao banco.
 
-## Acessibilidade
+## Dados no Supabase
 
-O portfólio foi desenvolvido seguindo boas práticas de acessibilidade web (WCAG 2.1):
+| Tabela | Conteúdo |
+| --- | --- |
+| `portfolio_secoes` | Seções editoriais e controle de publicação |
+| `portfolio_campos` | Textos, endereços de links e imagens, metadados e rótulos, agrupados pela seção |
+| `portfolio_eixos` | Eixos temáticos exibidos no filtro |
+| `temas` | Palestras, workshops, formações e assessorias, com ordenação, destaque e palestra principal |
+| `momentos` | Galeria, legendas, categorias, datas e endereços das imagens |
 
-- Skip links para navegação rápida por teclado
-- Atributo `lang="pt-BR"` no elemento `<html>`
-- Estrutura semântica com `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`
-- Hierarquia lógica de títulos (`h1` → `h2` → `h3`)
-- Todos os ícones são decorativos (`aria-hidden="true"`) ou possuem alternativa textual
-- Rótulos ARIA (`aria-label`, `aria-labelledby`, `aria-expanded`, `aria-current`)
-- Modo de alto contraste (tema escuro) ativável pelo usuário
-- Indicadores de foco visíveis para navegação por teclado
-- Layout responsivo para dispositivos móveis
-- Suporte a `prefers-reduced-motion`
+O esquema está em `supabase/migrations/`. A carga inicial está em `supabase/seed.sql` e preserva edições existentes ao ser reexecutada. As seções marcadas como `arquivo-*` guardam textos da versão anterior e notas do anexo, com publicação desativada. As imagens originais estão em `assets/`.
 
-## Como visualizar
+O Supabase Table Editor permite revisar e alterar esses dados. Em `portfolio_campos`, preserve `chave` para manter a ligação entre o campo e o layout. A posição dos campos editoriais é definida pelo HTML. Os cards de temas e galeria seguem a coluna `ordem` e aceitam novos registros publicados. O acesso pelo navegador é somente de leitura e sujeito às políticas de RLS.
 
-Abra o arquivo `index.html` diretamente em qualquer navegador moderno.
-
-## Links Acadêmicos
-
-- Lattes: <http://lattes.cnpq.br/1813919656789609>
-- ORCID: <https://orcid.org/0000-0002-0770-7661>
+O formulário monta uma mensagem e abre o WhatsApp. Os dados preenchidos pelo visitante seguem no próprio link. A área administrativa está reservada para uma implementação futura.

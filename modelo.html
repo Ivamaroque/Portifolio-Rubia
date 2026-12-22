@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rúbia Dantas – palestrante, formadora e pesquisadora em Educação Especial Inclusiva, Comunicação Alternativa e Tecnologia Assistiva." />
+  <meta name="author" content="Rúbia Raquel Dantas Roque" />
+  <meta name="theme-color" content="#174a68" />
+  <meta property="og:title" content="Rúbia Dantas | Palestrante em Educação Especial Inclusiva" />
+  <meta property="og:description" content="Palestras, formações e assessoria em Educação Especial, Comunicação Alternativa e Tecnologia Assistiva." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/rubia-hero.webp" />
+  <title>Rúbia Dantas | Palestrante em Educação Especial Inclusiva</title>
+  <link rel="icon" href="assets/branding/rubia-dantas-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!--
+    ============================================================
+    FUTURO: SUPABASE
+    1. Descomente o script abaixo.
+    2. Preencha SITE_CONFIG (mais abaixo, no <script> principal).
+    3. Crie as tabelas "temas" e "momentos" (estrutura documentada no JS).
+    ============================================================
+  -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+
+  <style>
+    /* =============================================================
+       DESIGN TOKENS — cores originais da marca preservadas
+       ============================================================= */
+    :root {
+      /* Marca (logo + site original) */
+      --navy:        #174a68;
+      --navy-deep:   #10364d;
+      --navy-ink:    #11364d;
+      --teal:        #2f6f68;
+      --teal-light:  #6cc2b8;
+      --gold:        #e4b85b;
+      --coral:       #e87472;
+      --sky:         #47a8d1;
+
+      /* Tons suaves */
+      --mint-soft:   #e6f5ef;
+      --rose-soft:   #fbe9ef;
+      --sky-soft:    #e3f2f8;
+      --gold-soft:   #fff3d8;
+
+      /* Superfícies (tema claro) */
+      --bg:          #f7f9f8;
+      --bg-warm:     #fbf8f2;
+      --surface:     #ffffff;
+      --surface-2:   #f1f5f4;
+      --text:        #17232d;
+      --text-muted:  #52616d;
+      --border:      #dbe3e7;
+      --focus:       #b42318;
+      --heading:     var(--navy-deep);
+
+      --radius-sm:   10px;
+      --radius:      18px;
+      --radius-lg:   32px;
+      --shadow-sm:   0 2px 10px rgba(16,54,77,.06);
+      --shadow-md:   0 14px 40px rgba(16,54,77,.10);
+      --shadow-lg:   0 30px 70px rgba(16,54,77,.18);
+
+      --font-sans:   'Source Sans 3', 'Segoe UI', sans-serif;
+      --font-ui:     'Manrope', 'Segoe UI', sans-serif;
+      --font-serif:  'Fraunces', Georgia, serif;
+
+      --container:   1240px;
+      --ease:        cubic-bezier(.2,.7,.2,1);
+      --fs-scale:    1;
+    }
+
+    /* Tema escuro / alto contraste */
+    [data-theme="dark"] {
+      --bg:          #0b1f2c;
+      --bg-warm:     #0e2533;
+      --surface:     #122c3c;
+      --surface-2:   #163547;
+      --text:        #e9f1f4;
+      --text-muted:  #a9bdc7;
+      --border:      #24475b;
+      --focus:       #ffb4a8;
+      --heading:     #ffffff;
+      --mint-soft:   #143b3a;
+      --rose-soft:   #3a2330;
+      --sky-soft:    #133a4d;
+      --gold-soft:   #3a3220;
+      --shadow-md:   0 14px 40px rgba(0,0,0,.35);
+      --shadow-lg:   0 30px 70px rgba(0,0,0,.45);
+    }
+
+    /* =============================================================
+       BASE
+       ============================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: calc(100% * var(--fs-scale)); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      transition: background-color .4s, color .4s;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    ul, ol { list-style: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    h1, h2, h3, h4 { font-family: var(--font-ui); color: var(--heading); line-height: 1.15; letter-spacing: -.02em; }
+    section[id] { scroll-margin-top: 90px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+    .icon { width: 1.25em; height: 1.25em; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .skip-link {
+      position: absolute; top: -100px; left: 1rem; z-index: 9999;
+      background: var(--focus); color: #fff; padding: .6rem 1.2rem;
+      border-radius: 0 0 10px 10px; font-weight: 700; text-decoration: none; transition: top .2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* =============================================================
+       BOTÕES
+       ============================================================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      padding: .95rem 1.6rem; border-radius: 999px;
+      font-family: var(--font-ui); font-weight: 700; font-size: .98rem;
+      text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s, background .25s, color .25s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--primary { background: var(--navy); color: #fff; box-shadow: 0 10px 24px rgba(23,74,104,.28); }
+    .btn--primary:hover { background: var(--navy-deep); box-shadow: 0 16px 32px rgba(23,74,104,.34); }
+    .btn--gold { background: var(--gold); color: var(--navy-ink); box-shadow: 0 10px 24px rgba(228,184,91,.35); }
+    .btn--gold:hover { background: #ebc574; }
+    .btn--ghost { border: 1.5px solid currentColor; color: var(--navy); }
+    [data-theme="dark"] .btn--ghost { color: #fff; }
+    .btn--ghost:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn--light { background: #fff; color: var(--navy-deep); }
+    .btn--sm { padding: .65rem 1.15rem; font-size: .9rem; }
+
+    /* =============================================================
+       CABEÇALHO
+       ============================================================= */
+    .topbar {
+      background: var(--navy-deep); color: #d9e8ef; font-size: .85rem; font-family: var(--font-ui);
+    }
+    .topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .45rem 0; }
+    .topbar__note { display: flex; align-items: center; gap: .5rem; }
+    .topbar__note .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-light); box-shadow: 0 0 0 4px rgba(108,194,184,.25); }
+    .a11y-tools { display: flex; align-items: center; gap: .35rem; }
+    .a11y-tools span { margin-right: .35rem; opacity: .8; }
+    .a11y-tools button {
+      min-width: 34px; height: 30px; padding: 0 .55rem; border-radius: 8px;
+      background: rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: .82rem;
+      display: inline-flex; align-items: center; gap: .35rem; transition: background .2s;
+    }
+    .a11y-tools button:hover { background: rgba(255,255,255,.18); }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(18px) saturate(1.4);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .navbar.is-scrolled { border-bottom-color: var(--border); box-shadow: 0 10px 30px rgba(16,54,77,.08); }
+    .navbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 78px; }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; }
+    .brand img { width: 48px; height: 44px; }
+    .brand strong { display: block; font-family: var(--font-ui); font-size: 1.1rem; color: var(--heading); line-height: 1.1; }
+    .brand small { display: block; font-size: .78rem; color: var(--text-muted); letter-spacing: .04em; }
+
+    .nav-menu { display: flex; align-items: center; gap: .2rem; }
+    .nav-menu a {
+      position: relative; display: block; padding: .55rem .85rem; border-radius: 999px;
+      font-family: var(--font-ui); font-weight: 600; font-size: .93rem; color: var(--text-muted);
+      text-decoration: none; transition: color .2s, background .2s;
+    }
+    .nav-menu a:hover { color: var(--heading); background: var(--surface-2); }
+    .nav-menu a[aria-current="true"] { color: var(--navy); background: var(--sky-soft); }
+    [data-theme="dark"] .nav-menu a[aria-current="true"] { color: #fff; }
+    .nav-menu a.is-new::after {
+      content: 'novo'; position: absolute; top: -4px; right: -2px;
+      font-size: .58rem; text-transform: uppercase; letter-spacing: .06em;
+      background: var(--coral); color: #fff; padding: 1px 6px; border-radius: 999px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: .6rem; }
+    .hamburger { display: none; width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); align-items: center; justify-content: center; }
+
+    /* =============================================================
+       HERO
+       ============================================================= */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: clamp(3rem, 6vw, 5.5rem) 0 0;
+      background:
+        radial-gradient(900px 500px at 85% 10%, rgba(108,194,184,.22), transparent 60%),
+        radial-gradient(700px 420px at 10% 90%, rgba(228,184,91,.18), transparent 60%),
+        var(--bg-warm);
+    }
+    .hero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3rem; align-items: end; }
+    .hero__content { padding-bottom: clamp(3rem, 6vw, 6rem); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-family: var(--font-ui); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--teal);
+    }
+    [data-theme="dark"] .eyebrow { color: var(--teal-light); }
+    .eyebrow::before { content: ''; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .45rem .9rem .45rem .5rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      font-family: var(--font-ui); font-weight: 700; font-size: .85rem; color: var(--heading);
+      margin-bottom: 1.6rem;
+    }
+    .hero__badge .pill { background: var(--coral); color: #fff; border-radius: 999px; padding: .15rem .6rem; font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.4vw, 4.4rem); font-weight: 800; letter-spacing: -.035em; margin-bottom: 1.5rem;
+      position: relative; isolation: isolate;
+    }
+    .hero h1 em {
+      font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--teal);
+      position: relative; white-space: nowrap;
+    }
+    [data-theme="dark"] .hero h1 em { color: var(--teal-light); }
+    .hero h1 em::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: .05em; height: .18em;
+      background: var(--gold); opacity: .55; border-radius: 4px; z-index: -1;
+    }
+    .hero__lead { font-size: 1.22rem; color: var(--text-muted); max-width: 54ch; margin-bottom: 2.2rem; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-bottom: 2.6rem; }
+    .hero__proof { display: flex; flex-wrap: wrap; gap: 2rem; }
+    .hero__proof div { display: flex; flex-direction: column; }
+    .hero__proof strong { font-family: var(--font-ui); font-size: 2rem; font-weight: 800; color: var(--heading); line-height: 1; }
+    .hero__proof span { font-size: .9rem; color: var(--text-muted); }
+    .hero__proof .sep { width: 1px; background: var(--border); }
+
+    .hero__visual { position: relative; align-self: stretch; min-height: 560px; display: flex; justify-content: center; align-items: flex-end; }
+    .hero__arch {
+      position: absolute; bottom: 0; left: 50%; translate: -50% 0;
+      width: min(88%, 470px); height: 88%;
+      border-radius: 999px 999px 0 0;
+      background: linear-gradient(165deg, var(--navy) 0%, var(--teal) 70%, var(--teal-light) 120%);
+      overflow: hidden;
+    }
+    .hero__arch::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.22), transparent 45%),
+                  repeating-radial-gradient(circle at 50% 110%, rgba(255,255,255,.06) 0 2px, transparent 2px 34px);
+    }
+    .hero__photo { position: relative; z-index: 2; width: min(100%, 520px); max-height: 640px; object-fit: contain; object-position: bottom; filter: drop-shadow(0 30px 40px rgba(16,54,77,.25)); }
+    .shape { position: absolute; z-index: 1; border-radius: 50%; }
+    .shape--gold  { width: 90px; height: 90px; background: var(--gold); top: 12%; left: 4%; animation: float 7s ease-in-out infinite; }
+    .shape--coral { width: 46px; height: 46px; background: var(--coral); top: 6%; right: 12%; animation: float 6s ease-in-out infinite reverse; }
+    .shape--ring  { width: 150px; height: 150px; border: 14px solid var(--teal-light); bottom: 18%; right: -10px; opacity: .55; }
+    .float-card {
+      position: absolute; z-index: 3; display: flex; align-items: center; gap: .8rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: .8rem 1.1rem; box-shadow: var(--shadow-lg); font-family: var(--font-ui);
+      animation: float 8s ease-in-out infinite;
+    }
+    .float-card .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #fff; }
+    .float-card strong { display: block; color: var(--heading); font-size: .98rem; line-height: 1.2; }
+    .float-card span { font-size: .8rem; color: var(--text-muted); }
+    .float-card--a { left: -2%; bottom: 26%; }
+    .float-card--a .ic { background: var(--coral); }
+    .float-card--b { right: -2%; top: 30%; animation-delay: -3s; }
+    .float-card--b .ic { background: var(--navy); }
+    @keyframes float { 50% { transform: translateY(-12px); } }
+
+    /* Faixa de temas (marquee) */
+    .marquee { position: relative; z-index: 4; background: var(--navy-deep); color: #fff; overflow: hidden; padding: 1.1rem 0; }
+    .marquee__track { display: flex; gap: 2.5rem; width: max-content; animation: marquee 40s linear infinite; }
+    .marquee:hover .marquee__track { animation-play-state: paused; }
+    .marquee__item { display: inline-flex; align-items: center; gap: 2.5rem; font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+    .marquee__item::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+    .marquee__item:nth-child(3n+2)::after { background: var(--coral); }
+    .marquee__item:nth-child(3n)::after { background: var(--teal-light); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* =============================================================
+       SEÇÕES (base)
+       ============================================================= */
+    .section { padding: clamp(4.5rem, 9vw, 7.5rem) 0; position: relative; }
+    .section--alt { background: var(--surface); }
+    .section--warm { background: var(--bg-warm); }
+    .section--dark { background: var(--navy-deep); color: #d6e5ec; }
+    .section--dark h2, .section--dark h3 { color: #fff; }
+    .section--dark .eyebrow { color: var(--gold); }
+    .section-head { max-width: 720px; margin-bottom: 3.2rem; }
+    .section-head--center { text-align: center; margin-inline: auto; }
+    .section-head--center .eyebrow::after { content: ''; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+    .section-head--split { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+    .section-head--split > div { max-width: 640px; }
+    .section-title { font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 800; margin: .8rem 0 1rem; }
+    .section-title em { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--coral); }
+    .section--dark .section-title em { color: var(--gold); }
+    .section-desc { font-size: 1.15rem; color: var(--text-muted); }
+    .section--dark .section-desc { color: #b9cfda; }
+
+    /* =============================================================
+       SOBRE
+       ============================================================= */
+    .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+    .about__visual { position: relative; }
+    .about__photo {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4/5;
+      box-shadow: var(--shadow-lg);
+    }
+    .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .about__visual::before {
+      content: ''; position: absolute; inset: 1.6rem -1.6rem -1.6rem 1.6rem; z-index: -1;
+      border-radius: var(--radius-lg); background: repeating-linear-gradient(135deg, var(--gold) 0 2px, transparent 2px 14px); opacity: .5;
+    }
+    .about__quote {
+      position: absolute; left: -1.5rem; bottom: 2rem; max-width: 280px;
+      background: var(--coral); color: #fff; padding: 1.2rem 1.4rem; border-radius: 20px 20px 20px 4px;
+      font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; line-height: 1.4; box-shadow: var(--shadow-md);
+    }
+    .about__lead { font-size: 1.3rem; color: var(--heading); font-weight: 500; margin-bottom: 1.1rem; }
+    .about p + p { margin-top: 1rem; color: var(--text-muted); }
+    .about__chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.8rem 0 2rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .9rem; border-radius: 999px;
+      font-family: var(--font-ui); font-size: .85rem; font-weight: 700;
+      background: var(--surface-2); color: var(--heading); border: 1px solid var(--border);
+    }
+    .chip--mint { background: var(--mint-soft); border-color: transparent; }
+    .chip--rose { background: var(--rose-soft); border-color: transparent; }
+    .chip--sky  { background: var(--sky-soft); border-color: transparent; }
+    .chip--gold { background: var(--gold-soft); border-color: transparent; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 4.5rem; }
+    .stat {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.6rem 1.4rem; position: relative; overflow: hidden;
+    }
+    .stat::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--c, var(--navy)); }
+    .stat:nth-child(2) { --c: var(--teal-light); }
+    .stat:nth-child(3) { --c: var(--gold); }
+    .stat:nth-child(4) { --c: var(--coral); }
+    .stat strong { display: block; font-family: var(--font-ui); font-size: 2.6rem; font-weight: 800; color: var(--heading); line-height: 1; margin-bottom: .4rem; }
+    .stat span { color: var(--text-muted); font-size: .95rem; }
+
+    /* =============================================================
+       TEMAS (NOVA ABA)
+       ============================================================= */
+    .tabs { display: inline-flex; flex-wrap: wrap; gap: .4rem; padding: .4rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+    .tab {
+      padding: .65rem 1.2rem; border-radius: 999px; font-family: var(--font-ui); font-weight: 700; font-size: .92rem;
+      color: var(--text-muted); transition: background .25s, color .25s; display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .tab:hover { color: var(--heading); }
+    .tab[aria-selected="true"] { background: var(--navy); color: #fff; }
+    .tab .count { font-size: .72rem; background: rgba(0,0,0,.08); padding: .05rem .45rem; border-radius: 999px; }
+    .tab[aria-selected="true"] .count { background: rgba(255,255,255,.2); }
+
+    .themes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.4rem; }
+    .theme-card {
+      --accent: var(--navy); --soft: var(--sky-soft);
+      position: relative; display: flex; flex-direction: column; gap: 1rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 1.8rem;
+      transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+      animation: cardIn .5s var(--ease) both;
+    }
+    .theme-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: transparent; }
+    .theme-card[data-cat="workshop"]   { --accent: var(--teal); --soft: var(--mint-soft); }
+    .theme-card[data-cat="formacao"]   { --accent: #b9832a; --soft: var(--gold-soft); }
+    .theme-card[data-cat="assessoria"] { --accent: #c4504e; --soft: var(--rose-soft); }
+    .theme-card__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .theme-card__icon { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: var(--soft); color: var(--accent); }
+    [data-theme="dark"] .theme-card__icon { color: #fff; }
+    .theme-card__icon .icon { width: 26px; height: 26px; }
+    .theme-card__cat { font-family: var(--font-ui); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); background: var(--soft); padding: .3rem .7rem; border-radius: 999px; }
+    [data-theme="dark"] .theme-card__cat { color: #fff; }
+    .theme-card__star { position: absolute; top: -10px; left: 1.8rem; background: var(--gold); color: var(--navy-ink); font-family: var(--font-ui); font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; padding: .2rem .65rem; border-radius: 999px; }
+    .theme-card h3 { font-size: 1.28rem; }
+    .theme-card p { color: var(--text-muted); font-size: 1rem; flex: 1; }
+    .theme-card__meta { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; padding-top: 1rem; border-top: 1px dashed var(--border); font-size: .88rem; color: var(--text-muted); }
+    .theme-card__meta span { display: inline-flex; align-items: center; gap: .35rem; }
+    .theme-card__cta { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font-ui); font-weight: 800; font-size: .92rem; color: var(--accent); text-decoration: none; }
+    [data-theme="dark"] .theme-card__cta { color: var(--teal-light); }
+    .theme-card__cta:hover .icon { transform: translateX(4px); }
+    .theme-card__cta .icon { transition: transform .25s; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } }
+
+    .themes-footer {
+      margin-top: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+      padding: 1.6rem 2rem; border-radius: 24px; background: var(--navy); color: #fff;
+      background-image: radial-gradient(400px 200px at 100% 0%, rgba(108,194,184,.35), transparent 70%);
+    }
+    .themes-footer p { font-family: var(--font-ui); font-weight: 700; font-size: 1.15rem; }
+    .themes-footer small { display: block; font-family: var(--font-sans); font-weight: 400; color: #c8dbe4; font-size: .95rem; }
+
+    /* =============================================================
+       COMO FUNCIONA (processo)
+       ============================================================= */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; counter-reset: step; }
+    .step {
+      position: relative; padding: 2rem 1.6rem; border-radius: 24px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    }
+    .step::before {
+      counter-increment: step; content: '0' counter(step);
+      display: block; font-family: var(--font-serif); font-style: italic; font-size: 2.6rem; line-height: 1; color: var(--gold); margin-bottom: 1rem;
+    }
+    .step h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+    .step p { color: #b9cfda; font-size: .98rem; }
+    .quote-band {
+      margin-top: 3.5rem; display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; align-items: center;
+      padding: 2rem 2.4rem; border-radius: 28px; background: linear-gradient(120deg, rgba(228,184,91,.16), rgba(108,194,184,.12));
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .quote-band img { width: 70px; height: 64px; filter: brightness(0) invert(1); opacity: .9; }
+    .quote-band p { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.2vw, 1.6rem); color: #fff; line-height: 1.45; }
+    .quote-band strong { color: var(--gold); font-weight: 600; }
+
+    /* =============================================================
+       DIFERENCIAIS
+       ============================================================= */
+    .diff-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+    .diff {
+      padding: 2rem 1.6rem; border-radius: 24px; background: var(--soft); position: relative; overflow: hidden;
+      transition: transform .35s var(--ease);
+    }
+    .diff:hover { transform: translateY(-6px) rotate(-.5deg); }
+    .diff--mint { --soft: var(--mint-soft); --c: var(--teal); }
+    .diff--rose { --soft: var(--rose-soft); --c: var(--coral); }
+    .diff--sky  { --soft: var(--sky-soft); --c: var(--sky); }
+    .diff--gold { --soft: var(--gold-soft); --c: #c9962f; }
+    .diff__icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; margin-bottom: 1.3rem; }
+    .diff h3 { font-size: 1.18rem; margin-bottom: .6rem; }
+    .diff p { color: var(--text-muted); font-size: .98rem; }
+    .diff::after { content: ''; position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 18px solid var(--c); opacity: .1; right: -40px; bottom: -40px; }
+
+    /* =============================================================
+       MOMENTOS (galeria — pronta para Supabase)
+       ============================================================= */
+    .filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .filter {
+      padding: .5rem 1rem; border-radius: 999px; border: 1.5px solid var(--border);
+      font-family: var(--font-ui); font-weight: 700; font-size: .88rem; color: var(--text-muted); transition: all .2s;
+    }
+    .filter:hover { border-color: var(--navy); color: var(--heading); }
+    .filter[aria-pressed="true"] { background: var(--heading); border-color: var(--heading); color: var(--surface); }
+
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 1rem; }
+    .moment {
+      position: relative; border-radius: 22px; overflow: hidden; background: var(--surface-2);
+      animation: cardIn .5s var(--ease) both;
+    }
+    .moment--wide { grid-column: span 2; }
+    .moment--tall { grid-row: span 2; }
+    .moment button { display: block; width: 100%; height: 100%; text-align: left; cursor: zoom-in; }
+    .moment img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform .7s var(--ease); }
+    .moment:hover img { transform: scale(1.06); }
+    .moment__info {
+      position: absolute; inset: auto 0 0 0; padding: 1.2rem 1.3rem; color: #fff;
+      background: linear-gradient(to top, rgba(10,30,44,.88), transparent);
+    }
+    .moment__info small { font-family: var(--font-ui); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); }
+    .moment__info strong { display: block; font-family: var(--font-ui); font-size: 1.05rem; line-height: 1.3; }
+    .moment__info span { font-size: .85rem; opacity: .85; }
+    .moment--placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .6rem;
+      border: 2px dashed var(--border); background: repeating-linear-gradient(135deg, transparent 0 12px, color-mix(in srgb, var(--border) 35%, transparent) 12px 13px);
+      color: var(--text-muted); padding: 1.5rem;
+    }
+    .moment--placeholder .icon { width: 34px; height: 34px; color: var(--teal-light); }
+    .moment--placeholder strong { font-family: var(--font-ui); color: var(--heading); font-size: .98rem; }
+    .moment--placeholder span { font-size: .85rem; }
+    .gallery-note { margin-top: 1.6rem; display: flex; align-items: center; gap: .6rem; font-size: .92rem; color: var(--text-muted); }
+    .gallery-note .icon { color: var(--teal); }
+
+    /* Lightbox */
+    .lightbox {
+      border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; margin: auto;
+    }
+    .lightbox::backdrop { background: rgba(6,20,30,.88); backdrop-filter: blur(6px); }
+    .lightbox__inner { display: grid; grid-template-columns: 1.4fr 1fr; background: var(--surface); border-radius: 24px; overflow: hidden; }
+    .lightbox__img { background: #0b1f2c; }
+    .lightbox__img img { width: 100%; height: 100%; max-height: 80vh; object-fit: contain; }
+    .lightbox__body { padding: 2.2rem; display: flex; flex-direction: column; gap: .8rem; }
+    .lightbox__body small { font-family: var(--font-ui); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; color: var(--coral); }
+    .lightbox__body h3 { font-size: 1.5rem; }
+    .lightbox__body p { color: var(--text-muted); }
+    .lightbox__close { position: absolute; top: 1rem; right: 1rem; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--navy-deep); display: grid; place-items: center; box-shadow: var(--shadow-md); }
+
+    /* =============================================================
+       TRAJETÓRIA (formação + atuação em abas)
+       ============================================================= */
+    .panel[hidden] { display: none; }
+    .timeline { position: relative; display: grid; gap: 1.1rem; margin-top: 2.4rem; }
+    .timeline::before { content: ''; position: absolute; left: 148px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--teal-light), var(--gold), var(--coral)); border-radius: 2px; }
+    .tl-item { display: grid; grid-template-columns: 130px 1fr; gap: 2.4rem; align-items: start; }
+    .tl-item__date { text-align: right; font-family: var(--font-ui); font-weight: 800; font-size: .92rem; color: var(--heading); padding-top: 1.35rem; }
+    .tl-item__card {
+      position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.3rem 1.5rem;
+      transition: box-shadow .3s, transform .3s var(--ease);
+    }
+    .tl-item__card:hover { box-shadow: var(--shadow-md); transform: translateX(4px); }
+    .tl-item__card::before {
+      content: ''; position: absolute; left: -1.85rem; top: 1.6rem; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--surface); border: 3px solid var(--dot, var(--teal)); 
+    }
+    .tl-item--gold  .tl-item__card { --dot: var(--gold); }
+    .tl-item--coral .tl-item__card { --dot: var(--coral); }
+    .tl-item--navy  .tl-item__card { --dot: var(--navy); }
+    .tl-item__type { font-family: var(--font-ui); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--teal); }
+    [data-theme="dark"] .tl-item__type { color: var(--teal-light); }
+    .tl-item__card h3 { font-size: 1.15rem; margin: .25rem 0 .4rem; }
+    .tl-item__card p { color: var(--text-muted); font-size: .97rem; }
+    .tl-item__card em { font-style: normal; font-weight: 700; color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+    .tag { font-size: .78rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* =============================================================
+       PESQUISA
+       ============================================================= */
+    .research-line {
+      display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; align-items: start;
+      padding: 2rem 2.2rem; border-radius: 28px; margin-bottom: 2rem;
+      background: linear-gradient(120deg, var(--sky-soft), var(--mint-soft));
+    }
+    .research-line__icon { width: 64px; height: 64px; border-radius: 20px; background: var(--navy); color: #fff; display: grid; place-items: center; }
+    .research-line__icon .icon { width: 30px; height: 30px; }
+    .research-line h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+    .research-line p { color: var(--text-muted); }
+    .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .research-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 1.8rem; display: flex; flex-direction: column; gap: .8rem; transition: transform .3s var(--ease), box-shadow .3s; }
+    .research-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .status { align-self: flex-start; display: inline-flex; align-items: center; gap: .45rem; font-family: var(--font-ui); font-size: .78rem; font-weight: 800; color: var(--teal); background: var(--mint-soft); padding: .3rem .75rem; border-radius: 999px; }
+    [data-theme="dark"] .status { color: var(--teal-light); }
+    .status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: .3; } }
+    .research-card h3 { font-size: 1.15rem; }
+    .research-card p { color: var(--text-muted); font-size: .96rem; flex: 1; }
+    .interests { margin-top: 3rem; text-align: center; }
+    .interests h3 { font-size: 1.2rem; margin-bottom: 1.2rem; }
+    .interests .tags { justify-content: center; gap: .55rem; }
+    .interests .chip { font-weight: 600; }
+
+    /* =============================================================
+       PUBLICAÇÕES
+       ============================================================= */
+    .pubs { display: grid; gap: 1rem; }
+    .pub-group { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; }
+    .pub-group summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.6rem;
+      font-family: var(--font-ui); font-weight: 800; font-size: 1.1rem; color: var(--heading);
+    }
+    .pub-group summary::-webkit-details-marker { display: none; }
+    .pub-group summary .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--soft, var(--sky-soft)); color: var(--c, var(--navy)); }
+    [data-theme="dark"] .pub-group summary .ic { color: #fff; }
+    .pub-group summary .num { margin-left: auto; font-size: .8rem; color: var(--text-muted); background: var(--surface-2); padding: .2rem .65rem; border-radius: 999px; }
+    .pub-group summary .chev { transition: transform .3s; color: var(--text-muted); }
+    .pub-group[open] summary .chev { transform: rotate(180deg); }
+    .pub-list { padding: 0 1.6rem 1.4rem; display: grid; gap: .8rem; }
+    .pub { padding: 1rem 1.2rem; border-left: 3px solid var(--c, var(--navy)); background: var(--bg); border-radius: 0 14px 14px 0; }
+    .pub small { font-family: var(--font-ui); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+    .pub strong { display: block; font-family: var(--font-ui); color: var(--heading); margin: .2rem 0 .35rem; line-height: 1.35; }
+    .pub p { font-size: .93rem; color: var(--text-muted); }
+    .pub-group--book    { --c: var(--teal); --soft: var(--mint-soft); }
+    .pub-group--chapter { --c: #c9962f; --soft: var(--gold-soft); }
+    .pub-group--article { --c: var(--navy); --soft: var(--sky-soft); }
+    .pub-group--conf    { --c: var(--coral); --soft: var(--rose-soft); }
+
+    /* =============================================================
+       ACESSIBILIDADE & INCLUSÃO
+       ============================================================= */
+    .a11y-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .a11y-item { padding: 1.6rem; border-radius: 22px; background: var(--bg); border: 1px solid var(--border); transition: border-color .3s, transform .3s var(--ease); }
+    .a11y-item:hover { border-color: var(--teal-light); transform: translateY(-4px); }
+    .a11y-item .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--mint-soft); color: var(--teal); margin-bottom: 1rem; }
+    [data-theme="dark"] .a11y-item .ic { color: var(--teal-light); }
+    .a11y-item:nth-child(4n+2) .ic { background: var(--gold-soft); color: #b9832a; }
+    .a11y-item:nth-child(4n+3) .ic { background: var(--rose-soft); color: #c4504e; }
+    .a11y-item:nth-child(4n+4) .ic { background: var(--sky-soft); color: var(--navy); }
+    [data-theme="dark"] .a11y-item .ic { color: #fff !important; }
+    .a11y-item h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+    .a11y-item p { font-size: .94rem; color: var(--text-muted); }
+
+    /* =============================================================
+       CONTATO / CONVITE
+       ============================================================= */
+    .contact {
+      display: grid; grid-template-columns: 1fr 1.05fr; gap: 0; border-radius: 36px; overflow: hidden;
+      background: var(--navy); box-shadow: var(--shadow-lg);
+    }
+    .contact__side {
+      position: relative; padding: clamp(2rem, 5vw, 3.5rem); color: #d6e5ec; overflow: hidden;
+      background: radial-gradient(500px 300px at 0% 100%, rgba(108,194,184,.35), transparent 70%), radial-gradient(400px 260px at 100% 0%, rgba(228,184,91,.25), transparent 70%);
+    }
+    .contact__side h2 { color: #fff; font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin: .8rem 0 1rem; }
+    .contact__side h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--gold); }
+    .contact__side .eyebrow { color: var(--gold); }
+    .contact__list { display: grid; gap: 1rem; margin: 2rem 0; }
+    .contact__list li { display: flex; gap: .9rem; align-items: center; }
+    .contact__list .ic { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,255,255,.1); display: grid; place-items: center; color: var(--gold); flex-shrink: 0; }
+    .contact__list small { display: block; font-size: .8rem; color: #9fbccb; text-transform: uppercase; letter-spacing: .08em; font-family: var(--font-ui); font-weight: 700; }
+    .contact__list a, .contact__list span { color: #fff; font-weight: 600; text-decoration: none; }
+    .contact__list a:hover { text-decoration: underline; }
+    .profiles { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .profile-link { display: inline-flex; align-items: center; gap: .55rem; padding: .7rem 1.1rem; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #fff; text-decoration: none; font-family: var(--font-ui); font-weight: 700; font-size: .92rem; transition: background .2s; }
+    .profile-link:hover { background: rgba(255,255,255,.16); }
+    .profile-link small { font-weight: 500; opacity: .7; }
+    .contact__logo { position: absolute; right: -40px; bottom: -40px; width: 220px; opacity: .08; filter: brightness(0) invert(1); pointer-events: none; }
+
+    .contact__form { background: var(--surface); padding: clamp(2rem, 5vw, 3.5rem); }
+    .contact__form h3 { font-size: 1.45rem; margin-bottom: .4rem; }
+    .contact__form > p { color: var(--text-muted); margin-bottom: 1.6rem; font-size: .98rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: .35rem; }
+    .field--full { grid-column: 1 / -1; }
+    .field label { font-family: var(--font-ui); font-weight: 700; font-size: .88rem; color: var(--heading); }
+    .field input, .field select, .field textarea {
+      font: inherit; font-size: 1rem; color: var(--text); background: var(--bg);
+      border: 1.5px solid var(--border); border-radius: 12px; padding: .8rem 1rem; transition: border-color .2s, box-shadow .2s;
+    }
+    .field textarea { resize: vertical; min-height: 110px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(47,111,104,.15); }
+    .form-actions { margin-top: 1.4rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .form-actions small { color: var(--text-muted); font-size: .85rem; }
+
+    /* =============================================================
+       RODAPÉ
+       ============================================================= */
+    .footer { background: var(--navy-ink); color: #a9c2cf; padding: 4rem 0 2rem; }
+    .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer .brand strong { color: #fff; }
+    .footer .brand small { color: #8fb0c0; }
+    .footer__about { margin-top: 1rem; max-width: 40ch; font-size: .95rem; }
+    .footer h4 { color: #fff; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 1rem; }
+    .footer ul { display: grid; gap: .45rem; }
+    .footer a { color: #a9c2cf; text-decoration: none; font-size: .95rem; }
+    .footer a:hover { color: #fff; }
+    .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.6rem; font-size: .88rem; }
+    .admin-link { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.15); }
+    .admin-link:hover { background: rgba(255,255,255,.08); }
+
+    /* Botões flutuantes */
+    .fab-whats {
+      position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 900; width: 58px; height: 58px; border-radius: 50%;
+      background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 12px 30px rgba(37,211,102,.4);
+      transition: transform .25s var(--ease);
+    }
+    .fab-whats:hover { transform: scale(1.08); }
+    .fab-whats svg { width: 28px; height: 28px; fill: currentColor; }
+    .back-top {
+      position: fixed; right: 1.6rem; bottom: 5.6rem; z-index: 900; width: 46px; height: 46px; border-radius: 50%;
+      background: var(--surface); color: var(--heading); border: 1px solid var(--border); box-shadow: var(--shadow-md);
+      display: grid; place-items: center; opacity: 0; pointer-events: none; transform: translateY(10px); transition: all .3s;
+    }
+    .back-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 1.6rem; translate: -50% 0; z-index: 2000;
+      background: var(--navy-deep); color: #fff; padding: .9rem 1.4rem; border-radius: 14px; box-shadow: var(--shadow-lg);
+      font-family: var(--font-ui); font-weight: 600; font-size: .95rem; opacity: 0; transform: translateY(20px); transition: all .35s var(--ease); pointer-events: none;
+    }
+    .toast.is-visible { opacity: 1; transform: none; }
+
+    /* Reveal */
+    .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0ms); }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* =============================================================
+       RESPONSIVO
+       ============================================================= */
+    @media (max-width: 1120px) {
+      .nav-menu {
+        position: fixed; top: 0; right: 0; bottom: 0; width: min(84vw, 340px); z-index: 1100;
+        flex-direction: column; align-items: stretch; gap: .25rem; padding: 6rem 1.5rem 2rem;
+        background: var(--surface); box-shadow: var(--shadow-lg);
+        transform: translateX(105%); transition: transform .4s var(--ease);
+      }
+      .nav-menu.is-open { transform: none; }
+      .nav-menu a { padding: .85rem 1rem; font-size: 1.02rem; }
+      .hamburger { display: inline-flex; position: relative; z-index: 1200; }
+      .nav-actions .btn { display: none; }
+      .themes-grid, .research-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps, .diff-grid, .a11y-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .hero__grid, .about, .contact { grid-template-columns: 1fr; }
+      .hero__content { padding-bottom: 0; text-align: center; }
+      .hero__lead { margin-inline: auto; }
+      .hero__actions, .hero__proof { justify-content: center; }
+      .hero__visual { min-height: 480px; }
+      .about__visual { max-width: 460px; margin-inline: auto; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+      .lightbox__inner { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .footer__grid > div:first-child { grid-column: 1 / -1; }
+      .topbar__note { display: none; }
+      .topbar__inner { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      .themes-grid, .research-grid, .steps, .diff-grid, .a11y-grid, .form-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; grid-auto-rows: 260px; }
+      .moment--wide { grid-column: auto; }
+      .moment--tall { grid-row: auto; }
+      .timeline::before { left: 7px; }
+      .tl-item { grid-template-columns: 1fr; gap: .3rem; padding-left: 2rem; }
+      .tl-item__date { text-align: left; padding-top: 0; }
+      .tl-item__card::before { left: -2.05rem; top: -1.55rem; }
+      .float-card { display: none; }
+      .hero__visual { min-height: 400px; }
+      .about__quote { left: .5rem; right: .5rem; max-width: none; }
+      .quote-band, .research-line { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .brand small { display: none; }
+      .tabs { border-radius: 20px; }
+      .footer__grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+    @media print {
+      .topbar, .navbar, .fab-whats, .back-top, .contact__form, .marquee { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ícones SVG reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 0 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4L2.8 16.4a2 2 0 0 1 2.9-2.8L8 16"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M19.4 14.6a2.5 2.5 0 1 0 0-5H18V6a2 2 0 0 0-2-2h-3.5v1.4a2.5 2.5 0 1 1-5 0V4H6a2 2 0 0 0-2 2v3.5h1.4a2.5 2.5 0 1 1 0 5H4V18a2 2 0 0 0 2 2h3.5v-1.4a2.5 2.5 0 1 1 5 0V20H16a2 2 0 0 0 2-2v-3.4z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v.3A3 3 0 0 0 4.5 9a3 3 0 0 0 .5 5.5A3 3 0 0 0 8 19a3 3 0 0 0 4 1.5V3.5A2.5 2.5 0 0 0 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 1 17 4.5v.3A3 3 0 0 1 19.5 9a3 3 0 0 1-.5 5.5A3 3 0 0 1 16 19a3 3 0 0 1-4 1.5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 1 1 12 0c0 6-6 6-6 10a3.5 3.5 0 0 1-6.5 1.5"/><path d="M15 8.5a3 3 0 0 0-6 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 1 0 6 18.9h11.5z"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  </svg>
+
+  <a href="#conteudo" class="skip-link">Ir para o conteúdo principal</a>
+
+  <!-- ===================== BARRA DE ACESSIBILIDADE ===================== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <p class="topbar__note"><span class="dot" aria-hidden="true"></span> Agenda aberta para palestras e formações</p>
+      <div class="a11y-tools" role="group" aria-label="Ferramentas de acessibilidade">
+        <span>Acessibilidade:</span>
+        <button type="button" data-font="down" aria-label="Diminuir tamanho do texto">A−</button>
+        <button type="button" data-font="reset" aria-label="Tamanho de texto padrão">A</button>
+        <button type="button" data-font="up" aria-label="Aumentar tamanho do texto">A+</button>
+        <button type="button" id="theme-toggle" aria-pressed="false" aria-label="Ativar tema escuro de alto contraste">
+          <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== NAVEGAÇÃO ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="brand" aria-label="Rúbia Dantas – voltar ao início">
+        <img src="assets/branding/rubia-dantas-logo.svg" width="48" height="44" alt="" />
+        <span><strong>Rúbia Dantas</strong><small>Educação Especial Inclusiva</small></span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#temas" class="is-new">Temas</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#momentos">Momentos</a></li>
+          <li><a href="#trajetoria">Trajetória</a></li>
+          <li><a href="#pesquisa">Pesquisa</a></li>
+          <li><a href="#publicacoes">Publicações</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contato" class="btn btn--primary btn--sm">
+          <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> Convidar para palestra
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__badge reveal"><span class="pill">Palestrante</span> Educação Especial · CAA · Tecnologia Assistiva</div>
+          <h1 id="hero-title" class="reveal" style="--d:80ms">
+            Inclusão se constrói com conhecimento, <em>escuta</em> e ação.
+          </h1>
+          <p class="hero__lead reveal" style="--d:160ms">
+            Palestras, formações e assessoria que transformam redes de ensino em espaços de
+            acesso, participação e pertencimento — com a experiência de quem vive a escola pública há mais de 25 anos.
+          </p>
+          <div class="hero__actions reveal" style="--d:240ms">
+            <a href="#temas" class="btn btn--primary">
+              Ver temas de palestras <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="#sobre" class="btn btn--ghost">Conheça minha trajetória</a>
+          </div>
+          <div class="hero__proof reveal" style="--d:320ms" role="list" aria-label="Destaques">
+            <div role="listitem"><strong>25+</strong><span>anos na educação</span></div>
+            <span class="sep" aria-hidden="true"></span>
+            <div role="listitem"><strong>Mestra</strong><span>Educação Especial · UFRN</span></div>
+            <span class="sep" aria-hidden="true"></span>
+            <div role="listitem"><strong>8+</strong><span>publicações científicas</span></div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <span class="shape shape--gold" aria-hidden="true"></span>
+          <span class="shape shape--coral" aria-hidden="true"></span>
+          <span class="shape shape--ring" aria-hidden="true"></span>
+          <div class="hero__arch" aria-hidden="true"></div>
+          <img class="hero__photo" src="assets/images/rubia-hero.webp" width="1153" height="1800"
+               alt="Retrato de Rúbia Dantas sorrindo, vestida de branco" fetchpriority="high" decoding="async" />
+          <div class="float-card float-card--a" aria-hidden="true">
+            <span class="ic"><svg class="icon"><use href="#i-mic"/></svg></span>
+            <div><strong>Palestras & workshops</strong><span>Presencial ou on-line</span></div>
+          </div>
+          <div class="float-card float-card--b" aria-hidden="true">
+            <span class="ic"><svg class="icon"><use href="#i-grad"/></svg></span>
+            <div><strong>Pesquisadora UFRN</strong><span>Comunicação Alternativa</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marquee-track">
+          <span class="marquee__item">Comunicação Alternativa e Aumentativa</span>
+          <span class="marquee__item">Tecnologia Assistiva</span>
+          <span class="marquee__item">Políticas Públicas Inclusivas</span>
+          <span class="marquee__item">Autismo (TEA)</span>
+          <span class="marquee__item">Desenho Universal para Aprendizagem</span>
+          <span class="marquee__item">Formação Docente</span>
+          <span class="marquee__item">Gestão Educacional</span>
+          <span class="marquee__item">Audiodescrição</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="section section--alt" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="about">
+          <div class="about__visual reveal">
+            <div class="about__photo">
+              <img src="assets/images/rubia-sub-hero.webp" alt="Rúbia Dantas em retrato profissional" loading="lazy" decoding="async" />
+            </div>
+            <blockquote class="about__quote">“Cada rede tem seu caminho possível para a inclusão.”</blockquote>
+          </div>
+
+          <div class="reveal" style="--d:120ms">
+            <span class="eyebrow">Conhecimento em movimento</span>
+            <h2 id="sobre-title" class="section-title">Assessoria que aproxima <em>políticas públicas</em> e prática escolar</h2>
+            <p class="about__lead">
+              Rúbia Raquel Dantas Roque é mestra em Educação Especial pela UFRN, pedagoga, pesquisadora e gestora pública.
+            </p>
+            <p>
+              Sua trajetória reúne mais de 25 anos de docência, formação de profissionais, gestão educacional e
+              articulação intersetorial. O trabalho parte da realidade de cada rede para construir caminhos inclusivos
+              possíveis, consistentes e duradouros.
+            </p>
+            <div class="about__chips" aria-label="Áreas de atuação">
+              <span class="chip chip--mint">Gestão educacional</span>
+              <span class="chip chip--rose">Formação docente</span>
+              <span class="chip chip--sky">Tecnologia assistiva</span>
+              <span class="chip chip--gold">Políticas públicas</span>
+            </div>
+            <a href="#trajetoria" class="btn btn--primary">Conheça a formação <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="stats" role="list" aria-label="Indicadores da trajetória">
+          <div class="stat reveal" role="listitem"><strong>25+</strong><span>Anos de experiência</span></div>
+          <div class="stat reveal" role="listitem" style="--d:80ms"><strong>5</strong><span>Titulações acadêmicas</span></div>
+          <div class="stat reveal" role="listitem" style="--d:160ms"><strong>3</strong><span>Projetos de pesquisa</span></div>
+          <div class="stat reveal" role="listitem" style="--d:240ms"><strong>8+</strong><span>Publicações científicas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TEMAS (NOVA ABA) ===================== -->
+    <section id="temas" class="section section--warm" aria-labelledby="temas-title">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="eyebrow">Temas e formatos</span>
+            <h2 id="temas-title" class="section-title">O que podemos <em>conversar</em> com sua equipe</h2>
+            <p class="section-desc">
+              Palestras, workshops, cursos e assessorias construídos conforme a realidade de cada secretaria,
+              escola ou equipe profissional. Todos os temas podem ser adaptados.
+            </p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Filtrar temas por formato" id="theme-tabs">
+            <button class="tab" role="tab" aria-selected="true"  aria-controls="themes-panel" data-filter="todos">Todos <span class="count" data-count="todos"></span></button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="themes-panel" data-filter="palestra" tabindex="-1">Palestras <span class="count" data-count="palestra"></span></button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="themes-panel" data-filter="workshop" tabindex="-1">Workshops <span class="count" data-count="workshop"></span></button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="themes-panel" data-filter="formacao" tabindex="-1">Formações <span class="count" data-count="formacao"></span></button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="themes-panel" data-filter="assessoria" tabindex="-1">Assessoria <span class="count" data-count="assessoria"></span></button>
+          </div>
+        </div>
+
+        <!-- Renderizado via JS a partir de DATA.temas (ou tabela "temas" no Supabase) -->
+        <div id="themes-panel" role="tabpanel" aria-live="polite" class="themes-grid" data-source="temas"></div>
+
+        <div class="themes-footer reveal">
+          <p>Precisa de um tema específico para o seu evento?
+            <small>Desenho uma proposta sob medida para o público, o tempo e os objetivos da sua rede.</small>
+          </p>
+          <a href="#contato" class="btn btn--gold">Solicitar proposta <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMO FUNCIONA ===================== -->
+    <section id="como-funciona" class="section section--dark" aria-labelledby="como-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow">Da conversa ao encontro</span>
+          <h2 id="como-title" class="section-title">Como funciona um <em>convite</em></h2>
+          <p class="section-desc">Cada encontro é planejado com escuta, para que o conteúdo chegue à prática.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><h3>Escuta inicial</h3><p>Conversamos sobre o público, o contexto da rede e os objetivos do evento ou formação.</p></article>
+          <article class="step reveal" style="--d:80ms"><h3>Proposta sob medida</h3><p>Defino tema, formato, carga horária e materiais coerentes com a realidade apresentada.</p></article>
+          <article class="step reveal" style="--d:160ms"><h3>Encontro formativo</h3><p>Palestra, workshop ou curso com linguagem acessível, exemplos reais e participação ativa.</p></article>
+          <article class="step reveal" style="--d:240ms"><h3>Acompanhamento</h3><p>Quando faz sentido, sigo junto da equipe para transformar diretrizes em ações sustentáveis.</p></article>
+        </div>
+        <div class="quote-band reveal" role="note">
+          <img src="assets/branding/rubia-dantas-logo.svg" alt="" width="70" height="64" />
+          <p><strong>Educação inclusiva se faz em rede:</strong> com conhecimento, diálogo, responsabilidade pública e compromisso com cada trajetória.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DIFERENCIAIS ===================== -->
+    <section id="diferenciais" class="section section--alt" aria-labelledby="dif-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Uma atuação com identidade</span>
+          <h2 id="dif-title" class="section-title">Diferenciais</h2>
+          <p class="section-desc">Experiência pública, pesquisa e escuta ativa reunidas em propostas que respeitam a singularidade de cada território educacional.</p>
+        </div>
+        <div class="diff-grid">
+          <article class="diff diff--mint reveal">
+            <span class="diff__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+            <h3>Experiência que conecta</h3>
+            <p>A vivência em sala de aula, gestão e pesquisa ajuda a enxergar os desafios por diferentes perspectivas e a construir soluções aplicáveis.</p>
+          </article>
+          <article class="diff diff--rose reveal" style="--d:80ms">
+            <span class="diff__icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <h3>Formação personalizada</h3>
+            <p>Cada percurso é desenhado a partir do público, do contexto e das necessidades reais da secretaria, escola ou equipe profissional.</p>
+          </article>
+          <article class="diff diff--sky reveal" style="--d:160ms">
+            <span class="diff__icon"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>
+            <h3>Política que chega à escola</h3>
+            <p>Planejamento, formação e acompanhamento caminham juntos para transformar diretrizes em acesso, participação e aprendizagem.</p>
+          </article>
+          <article class="diff diff--gold reveal" style="--d:240ms">
+            <span class="diff__icon"><svg class="icon" aria-hidden="true"><use href="#i-ear"/></svg></span>
+            <h3>Escuta e acompanhamento</h3>
+            <p>O trabalho considera estudantes, famílias, educadores e equipes técnicas, acompanhando processos para gerar mudanças sustentáveis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MOMENTOS (galeria dinâmica) ===================== -->
+    <section id="momentos" class="section" aria-labelledby="momentos-title">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="eyebrow">Registros</span>
+            <h2 id="momentos-title" class="section-title">Momentos que <em>inspiram</em></h2>
+            <p class="section-desc">Palestras, formações, eventos e encontros que marcam essa caminhada pela educação inclusiva.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar momentos" id="moment-filters"></div>
+        </div>
+
+        <!-- Renderizado via JS a partir de DATA.momentos (ou tabela "momentos" no Supabase) -->
+        <div class="gallery" id="gallery" data-source="momentos" aria-live="polite"></div>
+
+        <p class="gallery-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>
+          Novos momentos serão publicados em breve pela área administrativa.
+        </p>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+      <div class="lightbox__inner">
+        <div class="lightbox__img"><img id="lb-img" src="" alt="" /></div>
+        <div class="lightbox__body">
+          <small id="lb-cat"></small>
+          <h3 id="lb-title"></h3>
+          <p id="lb-meta" style="font-weight:600"></p>
+          <p id="lb-desc"></p>
+        </div>
+      </div>
+      <button class="lightbox__close" id="lb-close" aria-label="Fechar imagem">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </dialog>
+
+    <!-- ===================== TRAJETÓRIA ===================== -->
+    <section id="trajetoria" class="section section--alt" aria-labelledby="traj-title">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <span class="eyebrow">Trajetória</span>
+            <h2 id="traj-title" class="section-title">Formação e <em>atuação</em> profissional</h2>
+            <p class="section-desc">Uma jornada contínua de aprendizagem — mais de duas décadas transformando a educação inclusiva em Carnaúba dos Dantas e no RN.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Trajetória" id="traj-tabs">
+            <button class="tab" role="tab" id="tab-atuacao" aria-selected="true" aria-controls="panel-atuacao">Atuação</button>
+            <button class="tab" role="tab" id="tab-formacao" aria-selected="false" aria-controls="panel-formacao" tabindex="-1">Formação acadêmica</button>
+          </div>
+        </div>
+
+        <!-- Atuação -->
+        <div class="panel" id="panel-atuacao" role="tabpanel" aria-labelledby="tab-atuacao">
+          <ol class="timeline">
+            <li class="tl-item tl-item--navy">
+              <div class="tl-item__date">Atual</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Atuação atual</span>
+                <h3>Coordenação Intersetorial</h3>
+                <p>Atuação na coordenação intersetorial da PNE em articulação com a SEEC/RN, fortalecendo políticas públicas da educação especial inclusiva.</p>
+                <div class="tags"><span class="tag">Intersetorialidade</span><span class="tag">Educação Especial</span></div>
+              </article>
+            </li>
+            <li class="tl-item">
+              <div class="tl-item__date">2021 – Atual</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Gestão pública</span>
+                <h3>Secretária Municipal de Educação</h3>
+                <p>Prefeitura Municipal de Carnaúba dos Dantas/RN. Gestão e implementação de políticas educacionais inclusivas no município, com foco no atendimento a estudantes com deficiência.</p>
+                <div class="tags"><span class="tag">Gestão Educacional</span><span class="tag">Políticas Públicas</span></div>
+              </article>
+            </li>
+            <li class="tl-item tl-item--gold">
+              <div class="tl-item__date">2023 – Atual</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Pesquisa</span>
+                <h3>Pesquisadora</h3>
+                <p>Centro de Educação – UFRN. Pesquisa e desenvolvimento em Educação, Tecnologia Assistiva, Acessibilidade e Cultura. Integrante do Programa de Pós-Graduação em Educação Especial.</p>
+                <div class="tags"><span class="tag">UFRN</span><span class="tag">Pesquisa</span></div>
+              </article>
+            </li>
+            <li class="tl-item">
+              <div class="tl-item__date">2015 – Atual</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Educação estadual</span>
+                <h3>Coordenadora Pedagógica</h3>
+                <p>Escola Estadual João Henrique Dantas – Governo do Estado do RN. Especialista em Educação com foco no acompanhamento docente, dificuldades de aprendizagem e atendimento a estudantes com deficiência.</p>
+                <div class="tags"><span class="tag">Educação Estadual</span><span class="tag">Inclusão</span></div>
+              </article>
+            </li>
+            <li class="tl-item tl-item--coral">
+              <div class="tl-item__date">2019 – 2024</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Ensino superior</span>
+                <h3>Professora Visitante</h3>
+                <p>Faculdade Metropolitana Norte Riograndense (FAMEN) e Faculdade do Maciço de Baturité (FMB), ministrando disciplinas em cursos de graduação e especialização.</p>
+                <div class="tags"><span class="tag">Ensino Superior</span><span class="tag">Pedagogia</span></div>
+              </article>
+            </li>
+            <li class="tl-item">
+              <div class="tl-item__date">2001 – 2016</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Gestão escolar</span>
+                <h3>Direção e Coordenação Escolar</h3>
+                <p>Exerceu cargos de Direção Escolar e Coordenação Pedagógica no Instituto Municipal João Cândido Filho e na Escola Municipal Clívia Marinho Lopes, consolidando sua liderança em práticas inclusivas.</p>
+                <div class="tags"><span class="tag">Direção</span><span class="tag">Coordenação</span></div>
+              </article>
+            </li>
+            <li class="tl-item tl-item--gold">
+              <div class="tl-item__date">1998 – Atual</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Docência</span>
+                <h3>Professora da Educação Básica</h3>
+                <p>Prefeitura Municipal de Carnaúba dos Dantas/RN. Docência na Educação Infantil e no Ensino Fundamental, com experiência em Educação Especial e acompanhamento de alunos com deficiência intelectual e TEA.</p>
+                <div class="tags"><span class="tag">Ed. Infantil</span><span class="tag">Ens. Fundamental</span><span class="tag">Ed. Especial</span></div>
+              </article>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Formação -->
+        <div class="panel" id="panel-formacao" role="tabpanel" aria-labelledby="tab-formacao" hidden>
+          <ol class="timeline">
+            <li class="tl-item tl-item--navy">
+              <div class="tl-item__date">2023 – 2025</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Mestrado Profissional</span>
+                <h3>Educação Especial</h3>
+                <p>Universidade Federal do Rio Grande do Norte (UFRN)<br />
+                  <em>Dissertação:</em> Comunicação Alternativa na Formação de Profissionais da Educação Básica de um Município no Interior do RN<br />
+                  <em>Orientadora:</em> Débora Deliberato</p>
+              </article>
+            </li>
+            <li class="tl-item">
+              <div class="tl-item__date">2020 – 2021</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Especialização · 450h</span>
+                <h3>Educação Inclusiva</h3>
+                <p>Instituto Federal de Educação, Ciência e Tecnologia do RN (IFRN)<br />
+                  <em>TCC:</em> Comunicação Alternativa como Métodos e Técnicas de Ensino para Alunos com Deficiência Intelectual</p>
+              </article>
+            </li>
+            <li class="tl-item">
+              <div class="tl-item__date">2019 – 2022</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Especialização · 720h</span>
+                <h3>Neuropsicopedagogia Clínica, Institucional e Hospitalar</h3>
+                <p>Faculdade Global (FG)</p>
+              </article>
+            </li>
+            <li class="tl-item tl-item--gold">
+              <div class="tl-item__date">2014 – 2016</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Especialização · 360h</span>
+                <h3>Coordenação Pedagógica</h3>
+                <p>Faculdade do Seridó (SOSEC &amp; FAS)<br />
+                  <em>TCC:</em> Contribuições do Coordenador Pedagógico na Formação dos Professores</p>
+              </article>
+            </li>
+            <li class="tl-item tl-item--gold">
+              <div class="tl-item__date">2010 – 2011</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Especialização · 435h</span>
+                <h3>Psicopedagogia Institucional</h3>
+                <p>Faculdade Internacional do Delta (INTA)<br />
+                  <em>TCC:</em> Emoção e Dificuldades na Prática Docente: Caminhos Trilhados pelo Professor</p>
+              </article>
+            </li>
+            <li class="tl-item tl-item--coral">
+              <div class="tl-item__date">2001 – 2004</div>
+              <article class="tl-item__card">
+                <span class="tl-item__type">Graduação</span>
+                <h3>Pedagogia</h3>
+                <p>Universidade Estadual Vale do Acaraú (UVA-CE)<br />
+                  <em>TCC:</em> Memórias que Marcaram: do Sonho à Realização</p>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PESQUISA ===================== -->
+    <section id="pesquisa" class="section" aria-labelledby="pesquisa-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Ciência &amp; Inovação</span>
+          <h2 id="pesquisa-title" class="section-title">Pesquisa e <em>projetos</em></h2>
+          <p class="section-desc">Investigando caminhos para uma educação mais acessível e inclusiva.</p>
+        </div>
+
+        <div class="research-line reveal">
+          <span class="research-line__icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+          <div>
+            <h3>Linha de pesquisa principal</h3>
+            <p><strong>Educação, Tecnologia Assistiva, Acessibilidade e Cultura</strong> – estuda dimensões da acessibilidade e sua relevância para garantia dos direitos da pessoa com deficiência no acesso, participação e aprendizagem; tecnologias assistivas, audiodescrição, legendagem para surdos e Comunicação Alternativa e Aumentativa.</p>
+            <div class="tags">
+              <span class="tag">Educação Especial</span><span class="tag">Tecnologia Assistiva</span><span class="tag">Comunicação Alternativa</span><span class="tag">Políticas Públicas</span><span class="tag">Inclusão</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="research-grid">
+          <article class="research-card reveal">
+            <span class="status">Em andamento · 2023–Atual</span>
+            <h3>Formação de Profissionais da Educação Especial na Perspectiva Colaborativa</h3>
+            <p>Projeto financiado pelo CNPq (Edital Pró-Humanidades). Propõe capacitar e qualificar profissionais da Educação e da Saúde para atuar nas escolas por meio da Tecnologia Assistiva e Comunicação Alternativa. Desenvolvido em parceria com UFRN, UERN, UFRRJ, UERJ e instituições de Portugal (Universidade de Évora e Instituto Politécnico de Portalegre).</p>
+            <div class="tags"><span class="tag">CNPq</span><span class="tag">Colaborativo</span><span class="tag">Internacional</span><span class="tag">CAA</span></div>
+          </article>
+          <article class="research-card reveal" style="--d:80ms">
+            <span class="status">Em andamento · 2023–Atual</span>
+            <h3>Capacitação de Profissionais no Contexto da Comunicação Alternativa (NEI/UFRN)</h3>
+            <p>Identificar e implementar recursos e estratégias de Comunicação Alternativa e Tecnologia Assistiva para alunos com deficiência e/ou TEA com necessidades complexas de comunicação, em turmas de Educação Infantil no Núcleo de Educação Infantil da UFRN.</p>
+            <div class="tags"><span class="tag">CAA</span><span class="tag">TEA</span><span class="tag">Ed. Infantil</span><span class="tag">UFRN</span></div>
+          </article>
+          <article class="research-card reveal" style="--d:160ms">
+            <span class="status">Em andamento · 2022–Atual</span>
+            <h3>Formação de Profissionais na Perspectiva da Educação Especial</h3>
+            <p>Avalia a formação de profissionais no Mestrado Profissional em Educação Especial da UFRN. Envolve 18 pesquisadores e abrange Tecnologia Assistiva, Comunicação Alternativa, políticas de acessibilidade e processos de ensino-aprendizagem de alunos com deficiência.</p>
+            <div class="tags"><span class="tag">Mestrado Profissional</span><span class="tag">Formação Docente</span><span class="tag">Acessibilidade</span></div>
+          </article>
+        </div>
+
+        <div class="interests reveal">
+          <h3>Áreas de interesse</h3>
+          <div class="tags" role="list" aria-label="Palavras-chave de pesquisa">
+            <span class="chip chip--sky" role="listitem">Educação Especial</span>
+            <span class="chip chip--mint" role="listitem">Comunicação Alternativa e Aumentativa</span>
+            <span class="chip chip--gold" role="listitem">Tecnologia Assistiva</span>
+            <span class="chip chip--rose" role="listitem">Deficiência Intelectual</span>
+            <span class="chip chip--sky" role="listitem">Autismo (TEA)</span>
+            <span class="chip chip--mint" role="listitem">Formação Docente</span>
+            <span class="chip chip--gold" role="listitem">Audiodescrição</span>
+            <span class="chip chip--rose" role="listitem">Inclusão Escolar</span>
+            <span class="chip chip--sky" role="listitem">Práticas Pedagógicas Inclusivas</span>
+            <span class="chip chip--mint" role="listitem">Dificuldades de Aprendizagem</span>
+            <span class="chip chip--gold" role="listitem">Comportamento</span>
+            <span class="chip chip--rose" role="listitem">Educação Infantil</span>
+            <span class="chip chip--sky" role="listitem">Políticas Públicas da Educação Especial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PUBLICAÇÕES ===================== -->
+    <section id="publicacoes" class="section section--warm" aria-labelledby="pub-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Produção científica</span>
+          <h2 id="pub-title" class="section-title">Publicações</h2>
+          <p class="section-desc">Contribuições para a ciência e para a prática da educação inclusiva.</p>
+        </div>
+
+        <div class="pubs">
+          <details class="pub-group pub-group--book reveal" open>
+            <summary>
+              <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+              Livros <span class="num">1</span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </summary>
+            <ul class="pub-list">
+              <li class="pub">
+                <small>Livro autoral · 2012</small>
+                <strong>Educação de Corpo e Alma</strong>
+                <p>ROQUE, R. R. D. <b>Educação de Corpo e Alma.</b> 1. ed. Bookess, 2012. 160p.</p>
+              </li>
+            </ul>
+          </details>
+
+          <details class="pub-group pub-group--chapter reveal">
+            <summary>
+              <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+              Capítulos de livros <span class="num">4</span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </summary>
+            <ul class="pub-list">
+              <li class="pub">
+                <small>Capítulo de livro · 2024</small>
+                <strong>Os Simpósios on-line de Educação e o contexto da Pandemia: percepções em relatos</strong>
+                <p>ROQUE, R. R. D.; LIMA, K. O. In: SOUZA, L. G. S.; ALMEIDA, B. T. (Org.). <i>Observatório da Educação Pública do IFRN: Políticas, formação e práticas educativas.</i> Natal: Caule de Papiro, 2024, p. 130-141.</p>
+              </li>
+              <li class="pub">
+                <small>Capítulo de livro · 2023</small>
+                <strong>Análise Linguística nos Gêneros Textuais: Carnaúba dos Dantas embarca nas Ondas da Leitura</strong>
+                <p>ROQUE, R. R. D.; MEDEIROS, R. T.; LIMA, W. C. In: <i>Retratos da Educação Pública vol. II.</i> Natal: Editora IFRN, 2023, v. 2, p. 47-58.</p>
+              </li>
+              <li class="pub">
+                <small>Capítulo de livro · 2022</small>
+                <strong>O Caminho Percorrido pela Educação Inclusiva no Município de Carnaúba dos Dantas/RN: Reflexões entre 1995 e 2021</strong>
+                <p>ROQUE, R. R. D.; MEDEIROS, L. B.; DANTAS, R. E. In: <i>Retratos da Educação Pública.</i> Natal/RN: Editora FAMEN, 2022, v. 1, p. 16-21.</p>
+              </li>
+              <li class="pub">
+                <small>Capítulo de livro · 2012</small>
+                <strong>Emoções e Dificuldades na Prática Docente: Caminhos Trilhados pelo Professor Carnaubense</strong>
+                <p>ROQUE, R. R. D. In: MACEDO, H. A. M. (Org.). <i>(Re)visões sobre Carnaúba dos Dantas.</i> PerSe Editora, 2012, v. 01.</p>
+              </li>
+            </ul>
+          </details>
+
+          <details class="pub-group pub-group--article reveal">
+            <summary>
+              <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+              Artigos em periódicos <span class="num">1</span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </summary>
+            <ul class="pub-list">
+              <li class="pub">
+                <small>Artigo completo · 2023</small>
+                <strong>Didática na Educação Infantil: Fundamentos e Reflexões à Luz da Teoria Histórico-Cultural</strong>
+                <p>DOS SANTOS, L. A. S.; DANTAS, F. C. A.; DE SOUZA, I. A. R.; COUTINHO, K. L. C.; <b>ROQUE, R. R. D.</b>; DE LUCENA, E. M. <i>Cuadernos de Educación y Desarrollo</i>, v. 15, p. 13860-13874, 2023.</p>
+              </li>
+            </ul>
+          </details>
+
+          <details class="pub-group pub-group--conf reveal">
+            <summary>
+              <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+              Trabalhos em anais de congressos <span class="num">2</span>
+              <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </summary>
+            <ul class="pub-list">
+              <li class="pub">
+                <small>Congresso · 2022 · VIII CONEDU</small>
+                <strong>Uma revisão sistemática a partir dos estudos nas RBEE e REE: formação de professores da Educação Especial/Sala de Recursos Multifuncionais</strong>
+                <p>MEDEIROS, S. A.; SOUZA, M. R. C.; <b>ROQUE, R. R. D.</b> In: <i>VIII Congresso Nacional de Educação</i>, Maceió/AL. Campina Grande/PB: Realize Editora, 2022.</p>
+              </li>
+              <li class="pub">
+                <small>Congresso · 2021 · VII CONEDU em Casa</small>
+                <strong>Análise da Inserção da Educação Especial e Inclusiva na Matriz Curricular do Curso de Pedagogia da UFRN (2011 a 2018)</strong>
+                <p><b>ROQUE, R. R. D.</b> In: <i>VII CONEDU – Conedu em Casa.</i> Campina Grande: Realize Eventos Científicos e Editora Ltda, 2021. p. 1-12.</p>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACESSIBILIDADE & INCLUSÃO ===================== -->
+    <section id="acessibilidade" class="section section--alt" aria-labelledby="a11y-title">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow">Compromisso com a inclusão</span>
+          <h2 id="a11y-title" class="section-title">Acessibilidade &amp; <em>Inclusão</em></h2>
+          <p class="section-desc">A acessibilidade é mais do que uma exigência legal – é uma postura ética e pedagógica que orienta toda a trajetória profissional de Rúbia Raquel.</p>
+        </div>
+        <div class="a11y-grid">
+          <article class="a11y-item reveal"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Comunicação Alternativa e Aumentativa (CAA)</h3><p>Implementação de sistemas de CAA para alunos com necessidades complexas de comunicação.</p></article>
+          <article class="a11y-item reveal" style="--d:60ms"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg></span><h3>Tecnologia Assistiva</h3><p>Uso e pesquisa de recursos e estratégias de Tecnologia Assistiva para promover autonomia e participação.</p></article>
+          <article class="a11y-item reveal" style="--d:120ms"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span><h3>Audiodescrição</h3><p>Formação como ledora na perspectiva da audiodescrição (80h) e interesse em aprofundar pesquisas na área.</p></article>
+          <article class="a11y-item reveal" style="--d:180ms"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"/></svg></span><h3>Autismo (TEA)</h3><p>Pesquisa e prática pedagógica no atendimento a estudantes com Transtorno do Espectro Autista.</p></article>
+          <article class="a11y-item reveal"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-brain"/></svg></span><h3>Deficiência Intelectual</h3><p>Pesquisas sobre desenvolvimento cognitivo e social de pessoas com deficiência intelectual.</p></article>
+          <article class="a11y-item reveal" style="--d:60ms"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Formação Continuada</h3><p>Realização de seminários e formações continuadas para professores sobre práticas pedagógicas inclusivas.</p></article>
+          <article class="a11y-item reveal" style="--d:120ms"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Desenho Universal para Aprendizagem</h3><p>Aplicação de princípios de acessibilidade curricular que beneficiam todos os estudantes.</p></article>
+          <article class="a11y-item reveal" style="--d:180ms"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><h3>Políticas Públicas da Educação Especial Inclusiva</h3><p>Articulação intersetorial, gestão e implementação de políticas que sustentam acesso, participação e aprendizagem.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO / CONVITE ===================== -->
+    <section id="contato" class="section" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact reveal">
+          <div class="contact__side">
+            <span class="eyebrow">Fale comigo</span>
+            <h2 id="contato-title">Vamos levar a inclusão para o <em>seu evento</em>?</h2>
+            <p>Convites para palestras, formações, consultorias, mentorias e parcerias institucionais. Conte um pouco sobre a sua rede, equipe ou evento — assim podemos pensar em uma proposta coerente com o contexto e com os resultados que você deseja construir.</p>
+            <ul class="contact__list">
+              <li>
+                <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                <div><small>WhatsApp profissional</small>
+                  <a href="https://wa.me/5584987700764" target="_blank" rel="noopener noreferrer" data-wa aria-label="Conversar pelo WhatsApp: +55 84 98770-0764 – abre em nova aba">+55 (84) 98770-0764</a></div>
+              </li>
+              <li>
+                <span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                <div><small>Município</small><span>Carnaúba dos Dantas, Rio Grande do Norte – Brasil</span></div>
+              </li>
+            </ul>
+            <div class="profiles">
+              <a class="profile-link" href="http://lattes.cnpq.br/1813919656789609" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes – abre em nova aba">
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Currículo Lattes <small>CNPq</small>
+              </a>
+              <a class="profile-link" href="https://orcid.org/0000-0002-0770-7661" target="_blank" rel="noopener noreferrer" aria-label="ORCID 0000-0002-0770-7661 – abre em nova aba">
+                <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg> ORCID <small>0000-0002-0770-7661</small>
+              </a>
+            </div>
+            <img class="contact__logo" src="assets/branding/rubia-dantas-logo.svg" alt="" />
+          </div>
+
+          <form class="contact__form" id="invite-form" novalidate>
+            <h3>Solicite uma palestra ou formação</h3>
+            <p>Preencha os dados e a mensagem será enviada pronta pelo WhatsApp.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-nome">Seu nome</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="f-inst">Instituição / rede</label>
+                <input id="f-inst" name="instituicao" type="text" autocomplete="organization" />
+              </div>
+              <div class="field">
+                <label for="f-tipo">Formato</label>
+                <select id="f-tipo" name="formato">
+                  <option>Palestra</option>
+                  <option>Workshop</option>
+                  <option>Curso de formação</option>
+                  <option>Assessoria / consultoria</option>
+                  <option>Mentoria para equipes técnicas</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-data">Data prevista</label>
+                <input id="f-data" name="data" type="text" placeholder="ex.: março de 2027" />
+              </div>
+              <div class="field field--full">
+                <label for="f-tema">Tema de interesse</label>
+                <select id="f-tema" name="tema"><option value="">A definir juntos</option></select>
+              </div>
+              <div class="field field--full">
+                <label for="f-msg">Conte um pouco sobre o público e o contexto</label>
+                <textarea id="f-msg" name="mensagem"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">
+                <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Enviar pelo WhatsApp
+              </button>
+              <small>Resposta em até 2 dias úteis.</small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#inicio" class="brand" aria-label="Rúbia Dantas – voltar ao início">
+            <img src="assets/branding/rubia-dantas-logo.svg" width="48" height="44" alt="" />
+            <span><strong>Rúbia Raquel Dantas Roque</strong><small>Educação Especial · Inclusão · Pesquisa · Acessibilidade · Formação</small></span>
+          </a>
+          <p class="footer__about">Palestrante, formadora, pesquisadora e gestora pública dedicada à educação especial inclusiva no Rio Grande do Norte e no Brasil.</p>
+        </div>
+        <nav aria-label="Links rápidos">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#temas">Temas</a></li>
+            <li><a href="#momentos">Momentos</a></li>
+            <li><a href="#trajetoria">Trajetória</a></li>
+            <li><a href="#pesquisa">Pesquisa</a></li>
+            <li><a href="#publicacoes">Publicações</a></li>
+            <li><a href="#acessibilidade">Acessibilidade</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h4>Perfis</h4>
+          <ul>
+            <li><a href="http://lattes.cnpq.br/1813919656789609" target="_blank" rel="noopener noreferrer">Currículo Lattes</a></li>
+            <li><a href="https://orcid.org/0000-0002-0770-7661" target="_blank" rel="noopener noreferrer">ORCID</a></li>
+            <li><a href="https://wa.me/5584987700764" target="_blank" rel="noopener noreferrer" data-wa>WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year"></span> Rúbia Dantas · Carnaúba dos Dantas, RN – Brasil</p>
+        <!-- FUTURO: apontar para admin.html (login via Supabase Auth) -->
+        <a href="#admin" class="admin-link" id="admin-link">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Área administrativa
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="fab-whats" href="https://wa.me/5584987700764" target="_blank" rel="noopener noreferrer" data-wa aria-label="Conversar pelo WhatsApp – abre em nova aba">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 17.9L.2 24l6.3-1.6A11.8 11.8 0 1 0 12 .2z"/></svg>
+  </a>
+  <button class="back-top" id="back-top" aria-label="Voltar ao topo">
+    <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  /* =====================================================================
+     CONFIGURAÇÃO — preencha para ativar o Supabase
+     ===================================================================== */
+  const SITE_CONFIG = {
+    supabaseUrl: '',        // ex.: 'https://xxxx.supabase.co'
+    supabaseAnonKey: '',    // chave pública (anon)
+    whatsapp: '5584987700764'
+  };
+
+  /* =====================================================================
+     DADOS LOCAIS (fallback) — mesma estrutura das futuras tabelas
+
+     Tabela "temas":
+       id uuid, categoria text ('palestra'|'workshop'|'formacao'|'assessoria'),
+       titulo text, resumo text, publico text, duracao text, formato text,
+       icone text, destaque bool, ordem int, publicado bool
+
+     Tabela "momentos":
+       id uuid, titulo text, descricao text, local text, data date,
+       categoria text, imagem_url text, layout text ('wide'|'tall'|null),
+       ordem int, publicado bool
+     ===================================================================== */
+  const DATA = {
+    temas: [
+      { id: 1, categoria: 'palestra', icone: 'chat', destaque: true,
+        titulo: 'Comunicação Alternativa na escola: dar voz para incluir',
+        resumo: 'Como a CAA amplia a participação de estudantes com necessidades complexas de comunicação e o papel de cada profissional nesse processo.',
+        publico: 'Professores e gestores', duracao: '1h30 – 2h', formato: 'Presencial ou on-line' },
+      { id: 2, categoria: 'palestra', icone: 'scale',
+        titulo: 'Políticas públicas de educação especial: da lei à sala de aula',
+        resumo: 'Caminhos para transformar diretrizes em acesso, participação e aprendizagem nas redes municipais e estaduais.',
+        publico: 'Secretarias e equipes técnicas', duracao: '2h', formato: 'Presencial ou on-line' },
+      { id: 3, categoria: 'palestra', icone: 'puzzle',
+        titulo: 'Autismo (TEA) e inclusão: escuta, estratégias e pertencimento',
+        resumo: 'Reflexões e práticas para acolher estudantes com TEA, envolvendo escola, família e rede de apoio.',
+        publico: 'Educadores e famílias', duracao: '1h30', formato: 'Presencial ou on-line' },
+      { id: 4, categoria: 'workshop', icone: 'hand',
+        titulo: 'Tecnologia Assistiva na prática: recursos de baixo e alto custo',
+        resumo: 'Oficina mão na massa para conhecer, adaptar e criar recursos que promovem autonomia e participação.',
+        publico: 'Professores do AEE e da sala comum', duracao: '4h', formato: 'Presencial' },
+      { id: 5, categoria: 'workshop', icone: 'layers',
+        titulo: 'Desenho Universal para Aprendizagem (DUA) no planejamento',
+        resumo: 'Como planejar aulas acessíveis desde o início, beneficiando todos os estudantes da turma.',
+        publico: 'Coordenadores e professores', duracao: '3h – 4h', formato: 'Presencial ou on-line' },
+      { id: 6, categoria: 'formacao', icone: 'users', destaque: true,
+        titulo: 'Formação colaborativa em Educação Especial',
+        resumo: 'Percurso formativo que conecta fundamentos, recursos e os desafios vividos no cotidiano escolar, em parceria entre educação e saúde.',
+        publico: 'Redes de ensino', duracao: '20h – 40h', formato: 'Módulos presenciais e on-line' },
+      { id: 7, categoria: 'formacao', icone: 'eye',
+        titulo: 'Acessibilidade comunicacional e audiodescrição',
+        resumo: 'Introdução à audiodescrição, legendagem e acessibilidade em materiais e eventos escolares.',
+        publico: 'Profissionais da educação', duracao: '8h – 12h', formato: 'Presencial ou on-line' },
+      { id: 8, categoria: 'assessoria', icone: 'compass',
+        titulo: 'Assessoria para redes e secretarias de educação',
+        resumo: 'Apoio à construção e implementação de ações de educação especial inclusiva em redes, secretarias e instituições.',
+        publico: 'Gestores públicos', duracao: 'Sob demanda', formato: 'Acompanhamento contínuo' },
+      { id: 9, categoria: 'assessoria', icone: 'target',
+        titulo: 'Mentoria para equipes técnicas',
+        resumo: 'Acompanhamento de equipes de secretarias para diagnóstico, planejamento e fortalecimento de políticas inclusivas.',
+        publico: 'Equipes técnicas', duracao: 'Encontros mensais', formato: 'Híbrido' }
+    ],
+    momentos: [
+      { id: 1, titulo: 'Rúbia Dantas', descricao: 'Retrato oficial – palestrante e formadora em educação especial inclusiva.',
+        local: 'Carnaúba dos Dantas/RN', data: '', categoria: 'Perfil', imagem_url: 'assets/images/rubia-hero.webp', layout: 'tall' },
+      { id: 2, titulo: 'Formação · Gestão · Pesquisa', descricao: 'Mais de 25 anos dedicados à educação pública e à inclusão.',
+        local: 'Rio Grande do Norte', data: '', categoria: 'Perfil', imagem_url: 'assets/images/rubia-sub-hero.webp', layout: 'wide' }
+    ]
+  };
+
+  const LABELS = { palestra: 'Palestra', workshop: 'Workshop', formacao: 'Formação', assessoria: 'Assessoria' };
+  const PLACEHOLDER_SLOTS = 4; // espaços "em breve" exibidos na galeria
+
+  /* =====================================================================
+     CAMADA DE DADOS — usa Supabase se configurado, senão dados locais
+     ===================================================================== */
+  const DataService = (() => {
+    let client = null;
+    if (SITE_CONFIG.supabaseUrl && SITE_CONFIG.supabaseAnonKey && window.supabase) {
+      client = window.supabase.createClient(SITE_CONFIG.supabaseUrl, SITE_CONFIG.supabaseAnonKey);
+    }
+    async function fetchTable(table, fallback) {
+      if (!client) return fallback;
+      try {
+        const { data, error } = await client.from(table).select('*').eq('publicado', true).order('ordem', { ascending: true });
+        if (error) throw error;
+        return data && data.length ? data : fallback;
+      } catch (err) {
+        console.warn('[Supabase] usando dados locais para', table, err);
+        return fallback;
+      }
+    }
+    return {
+      getTemas: () => fetchTable('temas', DATA.temas),
+      getMomentos: () => fetchTable('momentos', DATA.momentos)
+    };
+  })();
+
+  /* =====================================================================
+     UTILITÁRIOS
+     ===================================================================== */
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (str = '') => String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const icon = (name, extra = '') => `<svg class="icon ${extra}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const waLink = (msg) => `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const DEFAULT_WA_MSG = 'Olá, Rúbia! Conheci seu trabalho pelo site e gostaria de conversar sobre uma palestra, formação ou assessoria em educação especial inclusiva.';
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('is-visible');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('is-visible'), 3200);
+  }
+
+  document.documentElement.classList.add('js');
+  $('#year').textContent = new Date().getFullYear();
+  $$('[data-wa]').forEach(a => a.href = waLink(DEFAULT_WA_MSG));
+
+  /* =====================================================================
+     TEMAS — renderização + abas acessíveis
+     ===================================================================== */
+  let TEMAS = [];
+  function renderThemes(filter = 'todos') {
+    const panel = $('#themes-panel');
+    const list = filter === 'todos' ? TEMAS : TEMAS.filter(t => t.categoria === filter);
+    panel.innerHTML = list.map((t, i) => `
+      <article class="theme-card" data-cat="${esc(t.categoria)}" style="animation-delay:${i * 60}ms">
+        ${t.destaque ? '<span class="theme-card__star">Mais procurado</span>' : ''}
+        <div class="theme-card__top">
+          <span class="theme-card__icon">${icon(t.icone || 'mic')}</span>
+          <span class="theme-card__cat">${esc(LABELS[t.categoria] || t.categoria)}</span>
+        </div>
+        <h3>${esc(t.titulo)}</h3>
+        <p>${esc(t.resumo)}</p>
+        <div class="theme-card__meta">
+          <span>${icon('users')} ${esc(t.publico)}</span>
+          <span>${icon('clock')} ${esc(t.duracao)}</span>
+          <span>${icon('monitor')} ${esc(t.formato)}</span>
+        </div>
+        <a href="#contato" class="theme-card__cta" data-tema="${esc(t.titulo)}" data-formato="${esc(t.categoria)}">
+          Quero este tema ${icon('arrow')}
+        </a>
+      </article>`).join('');
+  }
+
+  function setupTabs(tablist, onSelect) {
+    const tabs = $$('[role="tab"]', tablist);
+    function select(tab, focus) {
+      tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      if (focus) tab.focus();
+      onSelect(tab);
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        const k = e.key; let n = null;
+        if (k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (k === 'Home') n = tabs[0];
+        if (k === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
+    });
+  }
+
+  setupTabs($('#theme-tabs'), tab => renderThemes(tab.dataset.filter));
+  setupTabs($('#traj-tabs'), tab => {
+    $$('#trajetoria .panel').forEach(p => p.hidden = p.id !== tab.getAttribute('aria-controls'));
+  });
+
+  // "Quero este tema" -> preenche o formulário
+  document.addEventListener('click', e => {
+    const cta = e.target.closest('.theme-card__cta');
+    if (!cta) return;
+    const map = { palestra: 'Palestra', workshop: 'Workshop', formacao: 'Curso de formação', assessoria: 'Assessoria / consultoria' };
+    $('#f-tema').value = cta.dataset.tema;
+    $('#f-tipo').value = map[cta.dataset.formato] || 'Palestra';
+    setTimeout(() => $('#f-nome').focus({ preventScroll: true }), 600);
+  });
+
+  /* =====================================================================
+     MOMENTOS — galeria + filtros + lightbox
+     ===================================================================== */
+  let MOMENTOS = [];
+  function renderGallery(cat = 'Todos') {
+    const list = cat === 'Todos' ? MOMENTOS : MOMENTOS.filter(m => m.categoria === cat);
+    const items = list.map((m, i) => `
+      <figure class="moment ${m.layout ? 'moment--' + esc(m.layout) : ''}" style="animation-delay:${i * 60}ms">
+        <button type="button" data-moment="${esc(m.id)}" aria-label="Ampliar: ${esc(m.titulo)}">
+          <img src="${esc(m.imagem_url)}" alt="${esc(m.titulo)}" loading="lazy" decoding="async" />
+          <figcaption class="moment__info">
+            <small>${esc(m.categoria)}</small>
+            <strong>${esc(m.titulo)}</strong>
+            <span>${esc([m.local, m.data].filter(Boolean).join(' · '))}</span>
+          </figcaption>
+        </button>
+      </figure>`);
+    const slots = cat === 'Todos' ? Math.max(0, PLACEHOLDER_SLOTS - Math.max(0, list.length - 2)) : 0;
+    for (let i = 0; i < slots; i++) {
+      items.push(`<div class="moment moment--placeholder" aria-hidden="true">
+        ${icon('image')}<strong>Espaço para um novo momento</strong><span>Palestras, eventos e formações</span></div>`);
+    }
+    $('#gallery').innerHTML = items.join('');
+  }
+
+  function renderFilters() {
+    const cats = ['Todos', ...new Set(MOMENTOS.map(m => m.categoria).filter(Boolean))];
+    const box = $('#moment-filters');
+    box.innerHTML = cats.map((c, i) => `<button class="filter" type="button" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.filter'); if (!b) return;
+      $$('.filter', box).forEach(x => x.setAttribute('aria-pressed', x === b));
+      renderGallery(b.dataset.cat);
+    });
+  }
+
+  const lb = $('#lightbox');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-moment]'); if (!b) return;
+    const m = MOMENTOS.find(x => String(x.id) === b.dataset.moment); if (!m) return;
+    $('#lb-img').src = m.imagem_url; $('#lb-img').alt = m.titulo;
+    $('#lb-cat').textContent = m.categoria || '';
+    $('#lb-title').textContent = m.titulo;
+    $('#lb-meta').textContent = [m.local, m.data].filter(Boolean).join(' · ');
+    $('#lb-desc').textContent = m.descricao || '';
+    lb.showModal();
+  });
+  $('#lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  /* =====================================================================
+     FORMULÁRIO DE CONVITE -> WhatsApp
+     ===================================================================== */
+  $('#invite-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    if (!f.get('nome').trim()) { toast('Por favor, informe seu nome.'); $('#f-nome').focus(); return; }
+    const linhas = [
+      'Olá, Rúbia! Conheci seu trabalho pelo site e gostaria de fazer um convite.',
+      '', `*Nome:* ${f.get('nome')}`,
+      f.get('instituicao') && `*Instituição:* ${f.get('instituicao')}`,
+      `*Formato:* ${f.get('formato')}`,
+      f.get('tema') && `*Tema:* ${f.get('tema')}`,
+      f.get('data') && `*Data prevista:* ${f.get('data')}`,
+      f.get('mensagem') && `\n${f.get('mensagem')}`
+    ].filter(Boolean);
+    window.open(waLink(linhas.join('\n')), '_blank', 'noopener');
+  });
+
+  /* =====================================================================
+     NAVEGAÇÃO, ACESSIBILIDADE E MOVIMENTO
+     ===================================================================== */
+  const navbar = $('#navbar'), backTop = $('#back-top');
+  const onScroll = () => {
+    navbar.classList.toggle('is-scrolled', scrollY > 10);
+    backTop.classList.toggle('is-visible', scrollY > 600);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  backTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Menu mobile
+  const ham = $('#hamburger'), menu = $('#nav-menu');
+  const setMenu = open => {
+    menu.classList.toggle('is-open', open);
+    ham.setAttribute('aria-expanded', open);
+    ham.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    ham.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+  };
+  ham.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); ham.focus(); } });
+
+  // Link ativo
+  const links = $$('a', menu);
+  const spy = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    links.forEach(l => l.toggleAttribute('aria-current', l.getAttribute('href') === '#' + en.target.id));
+    links.forEach(l => l.hasAttribute('aria-current') && l.setAttribute('aria-current', 'true'));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[id]').forEach(s => spy.observe(s));
+
+  // Tema claro/escuro
+  const themeBtn = $('#theme-toggle');
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    const dark = t === 'dark';
+    themeBtn.setAttribute('aria-pressed', dark);
+    themeBtn.setAttribute('aria-label', dark ? 'Ativar tema claro' : 'Ativar tema escuro de alto contraste');
+    themeBtn.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    themeBtn.querySelector('.theme-label').textContent = dark ? 'Claro' : 'Escuro';
+    localStorage.setItem('rd-theme', t);
+  }
+  applyTheme(localStorage.getItem('rd-theme') || 'light');
+  themeBtn.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  // Tamanho da fonte
+  let scale = parseFloat(localStorage.getItem('rd-font') || '1');
+  const applyScale = () => { document.documentElement.style.setProperty('--fs-scale', scale); localStorage.setItem('rd-font', scale); };
+  applyScale();
+  $$('[data-font]').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.font;
+    scale = a === 'reset' ? 1 : Math.min(1.3, Math.max(.9, +(scale + (a === 'up' ? .1 : -.1)).toFixed(2)));
+    applyScale();
+  }));
+
+  // Marquee contínuo (duplica conteúdo)
+  const track = $('#marquee-track'); track.innerHTML += track.innerHTML;
+
+  // Área admin (placeholder)
+  $('#admin-link').addEventListener('click', e => {
+    e.preventDefault();
+    toast('Área administrativa em construção — em breve com login seguro.');
+  });
+
+  // Reveal on scroll
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = $$('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) reveals.forEach(r => r.classList.add('is-visible'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+    }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(r => io.observe(r));
+  }
+
+  /* =====================================================================
+     INICIALIZAÇÃO
+     ===================================================================== */
+  (async () => {
+    [TEMAS, MOMENTOS] = await Promise.all([DataService.getTemas(), DataService.getMomentos()]);
+
+    // contadores das abas + opções do formulário
+    $$('[data-count]').forEach(el => {
+      const k = el.dataset.count;
+      el.textContent = k === 'todos' ? TEMAS.length : TEMAS.filter(t => t.categoria === k).length;
+    });
+    $('#f-tema').insertAdjacentHTML('beforeend', TEMAS.map(t => `<option>${esc(t.titulo)}</option>`).join(''));
+
+    renderThemes();
+    renderFilters();
+    renderGallery();
+  })();
+  </script>
+</body>
+</html>
