@@ -99,7 +99,7 @@ function configurarGaleria(momentos, texto) {
   const galeria = $('#gallery');
   const lightbox = $('#lightbox');
   const formatarData = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
-  const legenda = momento => [momento.local, momento.data && formatarData.format(new Date(momento.data))]
+  const legenda = momento => [momento.local, momento.cidade, momento.data && formatarData.format(new Date(momento.data))]
     .filter(Boolean).join(' · ');
 
   function renderizar(categoria = '') {
@@ -136,12 +136,44 @@ function configurarGaleria(momentos, texto) {
     const botao = evento.target.closest('[data-moment]');
     if (!botao) return;
     const momento = momentos.find(item => item.id === botao.dataset.moment);
-    $('#lb-img').src = momento.imagem_url;
-    $('#lb-img').alt = momento.titulo;
+    const fotos = $('#lb-fotos');
+    const nota = $('#lb-legenda');
+    const exibirFoto = (url, legenda = '') => {
+      $('#lb-img').src = url;
+      $('#lb-img').alt = legenda || momento.titulo;
+      nota.textContent = legenda;
+      nota.hidden = !legenda;
+      for (const botao of fotos.children) botao.setAttribute('aria-pressed', botao.dataset.url === url);
+    };
+    const album = momento.fotos.slice();
+    if (!album.some(foto => foto.url === momento.imagem_url)) album.unshift({ url: momento.imagem_url });
+    fotos.replaceChildren(...album.map((foto, indice) => {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.textContent = String(indice + 1);
+      botao.dataset.url = foto.url;
+      botao.setAttribute('aria-label', foto.legenda || `Foto ${indice + 1}`);
+      botao.addEventListener('click', () => exibirFoto(foto.url, foto.legenda));
+      return botao;
+    }));
+    fotos.hidden = album.length < 2;
+    exibirFoto(momento.imagem_url, album.find(foto => foto.url === momento.imagem_url)?.legenda);
     $('#lb-cat').textContent = momento.categoria;
     $('#lb-title').textContent = momento.titulo;
     $('#lb-meta').textContent = legenda(momento);
     $('#lb-desc').textContent = momento.descricao;
+    for (const [seletor, valor] of [['#lb-conteudo', momento.conteudo], ['#lb-publico', momento.publico]]) {
+      $(seletor).textContent = valor || '';
+      $(seletor).hidden = !valor;
+    }
+    const temasAbordados = $('#lb-temas');
+    temasAbordados.replaceChildren(...momento.temas_abordados.map(tema => {
+      const tag = document.createElement('li');
+      tag.className = 'tag';
+      tag.textContent = tema;
+      return tag;
+    }));
+    temasAbordados.hidden = !temasAbordados.children.length;
     lightbox.showModal();
   });
   $('#lb-close').addEventListener('click', () => lightbox.close());

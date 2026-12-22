@@ -97,11 +97,16 @@
     const canvas = document.createElement('canvas');
     canvas.width = w; canvas.height = h;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, w, h);
     ctx.drawImage(src, 0, 0, w, h);
     let blob = await new Promise(r => canvas.toBlob(r, 'image/webp', quality));
-    if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', quality));
+    if (!blob || blob.type !== 'image/webp') {
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+      blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', quality));
+    }
+    if (!blob || !['image/webp', 'image/jpeg'].includes(blob.type)) throw new Error('Não foi possível compactar a foto.');
+    src.close?.();
     const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
     return { blob, type: blob.type, ext, width: w, height: h };
   }

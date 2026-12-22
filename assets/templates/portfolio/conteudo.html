@@ -205,12 +205,19 @@
 
     <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
       <div class="lightbox__inner">
-        <div class="lightbox__img"><img id="lb-img" src="" alt="" /></div>
+        <div class="lightbox__img">
+          <img id="lb-img" alt="" />
+          <p id="lb-legenda" hidden></p>
+          <div class="lightbox__fotos" id="lb-fotos" aria-label="Fotos do momento" hidden></div>
+        </div>
         <div class="lightbox__body">
           <small id="lb-cat"></small>
           <h3 id="lb-title"></h3>
           <p id="lb-meta" style="font-weight:600"></p>
           <p id="lb-desc"></p>
+          <p id="lb-conteudo" class="lightbox__conteudo" hidden></p>
+          <p id="lb-publico" hidden></p>
+          <ul id="lb-temas" class="tags" hidden></ul>
         </div>
       </div>
       <button class="lightbox__close" id="lb-close" data-campo-aria-label="site-lb-close-aria-label">

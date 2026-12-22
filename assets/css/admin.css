@@ -305,3 +305,4 @@ dialog::backdrop { background: rgba(6,20,30,.6); backdrop-filter: blur(3px); }
   .stats { grid-template-columns: 1fr 1fr; }
   .photo__tools { opacity: 1; }
 }
+    .texto-valor { max-width: 42rem; min-width: 12rem; white-space: pre-wrap; overflow-wrap: anywhere; }

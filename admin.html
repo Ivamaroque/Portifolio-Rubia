@@ -10,9 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Supabase: descomente quando configurar assets/js/config.js -->
-  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
-  <script src="assets/js/config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
   <script src="assets/js/data-service.js"></script>
 
   <link rel="stylesheet" href="./assets/css/admin.css" />
@@ -80,24 +78,20 @@
         <h2>Entrar no painel</h2>
         <p id="login-instructions">Acesso restrito à administração do site.</p>
 
-        <div class="demo-box" id="demo-box" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-          <div><strong>Modo demonstração.</strong> As alterações ficam salvas neste navegador.</div>
-        </div>
-
         <form id="login-form" class="stack" novalidate>
           <div class="form-error" id="login-error" role="alert" hidden></div>
-          <div class="field" data-login-field>
+          <div class="field">
             <label for="login-email">E-mail</label>
             <input id="login-email" type="email" autocomplete="username" required />
           </div>
-          <div class="field" data-login-field>
+          <div class="field">
             <label for="login-pass">Senha <button type="button" class="link-btn" id="forgot-btn">Esqueci a senha</button></label>
             <input id="login-pass" type="password" autocomplete="current-password" required />
           </div>
           <button type="submit" class="btn btn--primary" id="login-submit" style="width:100%;padding:.9rem">
             <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> <span id="login-label">Entrar</span>
           </button>
+          <button type="button" class="link-btn" id="activate-btn">Primeiro acesso</button>
           <a href="./index.html" class="link-btn" style="text-align:center">← Voltar para o site</a>
         </form>
       </div>
@@ -122,6 +116,9 @@
         <button type="button" data-view="temas">
           <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg> Temas de palestras <span class="count" id="count-temas">0</span>
         </button>
+        <button type="button" data-view="textos">
+          <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg> Textos do site
+        </button>
         <p class="side-nav__label">Site</p>
         <a href="./index.html" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg> Ver site publicado
@@ -129,7 +126,7 @@
       </nav>
 
       <div class="sidebar__foot">
-        <div class="mode-badge" id="mode-badge"><span class="dot"></span><span id="mode-text">Modo demonstração</span></div>
+        <div class="mode-badge is-live"><span class="dot"></span>Conectado ao banco</div>
         <div class="user-box">
           <span class="avatar" aria-hidden="true">R</span>
           <div><strong>Rúbia Dantas</strong><small id="user-email"></small></div>
@@ -191,6 +188,11 @@
             <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Novo tema
           </button>
         </div>
+        <div class="toolbar">
+          <label for="tema-busca" class="sr-only">Buscar temas</label>
+          <input id="tema-busca" class="input" type="search" placeholder="Buscar temas por título ou eixo…" />
+          <button type="button" class="btn btn--ghost" id="editar-eixos">Editar eixos</button>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -199,6 +201,17 @@
             <tbody id="temas-body"></tbody>
           </table>
         </div>
+      </section>
+      <section id="view-textos" aria-labelledby="textos-title" hidden>
+        <div class="page-head"><div><h1 id="textos-title">Textos do site</h1><p>Selecione uma seção e edite o campo desejado.</p></div></div>
+        <div class="toolbar">
+          <label for="texto-secao" class="sr-only">Seção</label>
+          <select id="texto-secao" class="input"></select>
+          <label for="texto-busca" class="sr-only">Buscar campo ou texto</label>
+          <input id="texto-busca" class="input" type="search" placeholder="Buscar campo ou texto…" />
+          <label class="toggle" id="texto-publicacao" hidden><span> Publicada</span><input type="checkbox" id="texto-publicado" /><span class="switch" aria-hidden="true"></span></label>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Campo</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="texto-corpo"></tbody></table></div>
       </section>
     </main>
   </div>
@@ -241,8 +254,8 @@
                     <input id="ev-titulo" name="titulo" type="text" placeholder="Ex.: Currais Novos" required maxlength="90" />
                   </div>
                   <div class="field">
-                    <label for="ev-data">Data <small>obrigatório</small></label>
-                    <input id="ev-data" name="data" type="date" required />
+                    <label for="ev-data">Data</label>
+                    <input id="ev-data" name="data" type="date" />
                   </div>
                 </div>
                 <div class="grid-2">
@@ -375,6 +388,10 @@
           <div class="field"><label for="tm-duracao">Duração</label><input id="tm-duracao" name="duracao" type="text" placeholder="Ex.: 1h30 – 2h" /></div>
           <div class="field"><label for="tm-formato">Modalidade</label><input id="tm-formato" name="formato" type="text" placeholder="Ex.: Presencial ou on-line" /></div>
         </div>
+        <div class="grid-2">
+          <div class="field"><label for="tm-eixo">Eixo temático</label><select id="tm-eixo" name="eixo"><option value="">Sem eixo</option></select></div>
+          <div class="field"><label for="tm-ordem">Ordem</label><input id="tm-ordem" name="ordem" type="number" min="0" step="1" required /></div>
+        </div>
         <div class="field">
           <span class="field-label">Ícone</span>
           <div class="icon-picker" id="icon-picker" role="radiogroup" aria-label="Ícone do tema"></div>
@@ -382,6 +399,7 @@
         <div>
           <label class="toggle"><span><strong>Publicado</strong><span class="desc">Exibir na aba Temas do site</span></span><input type="checkbox" name="publicado" id="tm-publicado" /><span class="switch" aria-hidden="true"></span></label>
           <label class="toggle"><span><strong>Mais procurado</strong><span class="desc">Selo de destaque no card</span></span><input type="checkbox" name="destaque" id="tm-destaque" /><span class="switch" aria-hidden="true"></span></label>
+          <label class="toggle"><span><strong>Palestra principal</strong></span><input type="checkbox" name="principal" id="tm-principal" /><span class="switch" aria-hidden="true"></span></label>
         </div>
       </div>
       <div class="modal__foot">
@@ -404,8 +422,34 @@
     </div>
   </dialog>
 
+  <dialog class="modal" id="campo-dialog" aria-labelledby="campo-titulo">
+    <form id="campo-form">
+      <div class="modal__head"><h3 id="campo-titulo">Editar campo</h3></div>
+      <div class="modal__body field"><label for="campo-valor">Valor</label><textarea id="campo-valor" rows="6"></textarea></div>
+      <div class="modal__foot"><button type="button" class="btn btn--ghost" data-fechar>Cancelar</button><button class="btn btn--primary">Salvar campo</button></div>
+    </form>
+  </dialog>
+  <dialog class="modal" id="eixo-dialog" aria-labelledby="eixo-titulo">
+    <form id="eixo-form">
+      <div class="modal__head"><h3 id="eixo-titulo">Editar eixos</h3></div>
+      <div class="modal__body stack">
+        <div class="field"><label for="eixo-chave">Eixo</label><select id="eixo-chave"></select></div>
+        <div class="field"><label for="eixo-nome">Nome</label><input id="eixo-nome" required /></div>
+        <div class="field"><label for="eixo-ordem">Ordem</label><input id="eixo-ordem" type="number" min="0" step="1" required /></div>
+        <label class="toggle"><span>Publicado</span><input id="eixo-publicado" type="checkbox" /><span class="switch" aria-hidden="true"></span></label>
+      </div>
+      <div class="modal__foot"><button type="button" class="btn btn--ghost" data-fechar>Cancelar</button><button class="btn btn--primary">Salvar eixo</button></div>
+    </form>
+  </dialog>
+  <dialog class="modal" id="senha-dialog" aria-labelledby="senha-titulo">
+    <form id="senha-form">
+      <div class="modal__head"><h3 id="senha-titulo">Definir nova senha</h3></div>
+      <div class="modal__body field"><label for="nova-senha">Nova senha</label><input id="nova-senha" type="password" autocomplete="new-password" minlength="8" required /></div>
+      <div class="modal__foot"><button class="btn btn--primary">Salvar senha</button></div>
+    </form>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/js/admin.js"></script>
+  <script type="module" src="./assets/js/admin.js"></script>
 </body>
 </html>

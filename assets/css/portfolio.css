@@ -706,3 +706,8 @@ section[id] { scroll-margin-top: 90px; }
 @media print {
   .topbar, .navbar, .fab-whats, .back-top, .contact__form, .marquee { display: none !important; }
 }
+    .lightbox__fotos { display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem 1rem 1rem; }
+    .lightbox__fotos button { min-width: 2.5rem; min-height: 2.5rem; color: white; border: 1px solid currentColor; border-radius: .5rem; }
+    .lightbox__fotos button[aria-pressed="true"] { background: white; color: #174a68; }
+    #lb-legenda { color: white; padding: .5rem 1rem; }
+    .lightbox__conteudo { white-space: pre-wrap; }

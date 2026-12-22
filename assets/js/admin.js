@@ -1,3 +1,5 @@
+import { criarAdmin } from './admin-api.js';
+
   (function () {
     'use strict';
 
@@ -7,12 +9,22 @@
     const $ = (s, el = document) => el.querySelector(s);
     const $$ = (s, el = document) => [...el.querySelectorAll(s)];
     const esc = (v = '') => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const icon = (n, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+    const icon = n => `<svg class="icon" aria-hidden="true"><use href="#i-${esc(n)}"/></svg>`;
+    const RD = criarAdmin(window.RD);
+    if (!RD) {
+      $('#loading').hidden = true;
+      $('#login-view').hidden = false;
+      $('#login-error').textContent = 'Não foi possível carregar a conexão com o Supabase. Recarregue a página.';
+      $('#login-error').hidden = false;
+      for (const controle of $$('#login-form input, #login-form button')) controle.disabled = true;
+      return;
+    }
     const fmt = RD.utils.formatDate;
     const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
 
     function toast(msg, type = 'ok') {
       const t = $('#toast');
+      ($$('dialog[open]').at(-1) || document.body).append(t);
       t.innerHTML = icon(type === 'error' ? 'alert' : 'check-circle') + `<span>${esc(msg)}</span>`;
       t.classList.toggle('is-error', type === 'error');
       t.classList.add('is-visible');
@@ -50,6 +62,7 @@
     const state = {
       eventos: [],
       temas: [],
+      eixos: [],
       filters: { q: '', tipo: '', status: '' },
       editing: null,    // { ev, fotos, isNew, dirty, persisted }
       temaEditing: null
@@ -58,6 +71,22 @@
     /* ================================================================
        AUTENTICAÇÃO
        ================================================================ */
+    let ativando = false;
+    const loginForm = $('#login-form');
+    const loginError = $('#login-error');
+    function modoAtivacao(ativo) {
+      ativando = ativo;
+      $('#login-label').textContent = ativo ? 'Criar acesso' : 'Entrar';
+      $('#activate-btn').textContent = ativo ? 'Voltar para o login' : 'Primeiro acesso';
+      $('#forgot-btn').hidden = ativo;
+      $('#login-pass').autocomplete = ativo ? 'new-password' : 'current-password';
+      $('#login-instructions').textContent = ativo
+        ? 'Use o e-mail autorizado e escolha uma senha com pelo menos 8 caracteres. Depois confirme o e-mail.'
+        : 'Acesso restrito à administração do site.';
+      loginError.hidden = true;
+    }
+    $('#activate-btn').addEventListener('click', () => modoAtivacao(!ativando));
+
     async function boot() {
       fillSelect($('#ev-tipo'), RD.TIPOS);
       fillSelect($('#ev-tipo-sel'), RD.TIPOS);
@@ -65,17 +94,14 @@
       $('#icon-picker').innerHTML = RD.ICONES.map(n =>
         `<label><input type="radio" name="icone" value="${n}" aria-label="${n}"><span>${icon(n)}</span></label>`).join('');
 
-      const live = RD.mode === 'supabase';
-      $('#demo-box').hidden = live;
-      $('#login-instructions').hidden = !live;
-      for (const campo of $$('[data-login-field]')) campo.hidden = !live;
-      if (!live) $('#login-label').textContent = 'Abrir demonstração';
-      $('#mode-badge').classList.toggle('is-live', live);
-      $('#mode-text').textContent = live ? 'Conectado ao banco' : 'Modo demonstração';
-
       try {
         const user = await RD.auth.getUser();
-        user ? await enterApp(user) : showLogin();
+        if (new URL(location.href).searchParams.has('recuperar')) {
+          showLogin();
+          if (user) $('#senha-dialog').showModal();
+          else toast('O link de recuperação é inválido ou expirou.', 'error');
+        } else if (user) await enterApp(user);
+        else showLogin();
       } catch (e) {
         showLogin();
       }
@@ -85,7 +111,9 @@
     function showLogin() {
       $('#app-view').hidden = true;
       $('#login-view').hidden = false;
-      setTimeout(() => $(RD.mode === 'supabase' ? '#login-email' : '#login-submit').focus(), 50);
+      $('#login-pass').value = '';
+      loginError.hidden = true;
+      $('#login-email').focus();
     }
 
     async function enterApp(user) {
@@ -95,14 +123,16 @@
       await reloadAll();
     }
 
-    $('#login-form').addEventListener('submit', async e => {
+    loginForm.addEventListener('submit', async e => {
       e.preventDefault();
       const email = $('#login-email').value.trim();
       const pass = $('#login-pass').value;
       const err = $('#login-error');
       err.hidden = true;
-      if (RD.mode === 'supabase' && (!email || !pass)) {
-        err.textContent = 'Informe e-mail e senha.'; err.hidden = false; return;
+      if (!$('#login-email').checkValidity() || !pass || (ativando && pass.length < 8)) {
+        err.textContent = ativando ? 'Informe um e-mail válido e uma senha com pelo menos 8 caracteres.' : 'Informe e-mail e senha.';
+        err.hidden = false;
+        return;
       }
       const btn = $('#login-submit');
       const label = $('#login-label');
@@ -110,27 +140,48 @@
       btn.disabled = true;
       label.textContent = 'Entrando…';
       try {
-        const user = await RD.auth.signIn(email, pass);
-        await enterApp(user);
+        if (ativando) {
+          await RD.auth.activate(email, pass);
+          modoAtivacao(false);
+          $('#login-pass').value = '';
+          toast('Confira seu e-mail para confirmar o acesso.');
+        } else {
+          const user = await RD.auth.signIn(email, pass);
+          await enterApp(user);
+        }
       } catch (ex) {
         err.textContent = /invalid/i.test(ex.message) ? 'E-mail ou senha incorretos.' : ex.message;
         err.hidden = false;
       } finally {
         btn.disabled = false;
-        label.textContent = idle;
+        label.textContent = ativando ? idle : 'Entrar';
       }
     });
 
     $('#forgot-btn').addEventListener('click', async () => {
       const email = $('#login-email').value.trim();
-      if (!email) { toast('Digite seu e-mail no campo acima primeiro.', 'error'); $('#login-email').focus(); return; }
+      if (!$('#login-email').checkValidity()) { toast('Digite um e-mail válido no campo acima.', 'error'); $('#login-email').focus(); return; }
       try { await RD.auth.resetPassword(email); toast('Enviamos um link de recuperação para o seu e-mail.'); }
       catch (ex) { toast(ex.message, 'error'); }
     });
 
     $('#logout-btn').addEventListener('click', async () => {
-      await RD.auth.signOut();
-      showLogin();
+      try {
+        await RD.auth.signOut();
+        location.replace(location.pathname);
+      } catch (erro) { toast(erro.message, 'error'); }
+    });
+    $('#senha-dialog').addEventListener('cancel', e => e.preventDefault());
+    $('#senha-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        await RD.auth.updatePassword($('#nova-senha').value);
+        history.replaceState(null, '', location.pathname);
+        $('#senha-dialog').close();
+        e.target.reset();
+        await enterApp(await RD.auth.getUser());
+        toast('Senha atualizada.');
+      } catch (erro) { toast(erro.message, 'error'); }
     });
 
     /* ================================================================
@@ -139,8 +190,8 @@
     $$('.side-nav [data-view]').forEach(btn => btn.addEventListener('click', () => {
       $$('.side-nav [data-view]').forEach(b => b.toggleAttribute('aria-current', b === btn));
       btn.setAttribute('aria-current', 'page');
-      $('#view-eventos').hidden = btn.dataset.view !== 'eventos';
-      $('#view-temas').hidden = btn.dataset.view !== 'temas';
+      for (const view of ['eventos', 'temas', 'textos']) $('#view-' + view).hidden = btn.dataset.view !== view;
+      if (btn.dataset.view === 'textos') carregarSecoes().catch(erro => toast(erro.message, 'error'));
       setSidebar(false);
     }));
 
@@ -152,7 +203,7 @@
 
     async function reloadAll() {
       try {
-        [state.eventos, state.temas] = await Promise.all([RD.eventos.list(), RD.temas.list()]);
+        [state.eventos, state.temas, state.eixos] = await Promise.all([RD.eventos.list(), RD.temas.list(), RD.eixos.list()]);
       } catch (ex) {
         toast('Erro ao carregar dados: ' + ex.message, 'error');
       }
@@ -164,7 +215,8 @@
        LISTA DE MOMENTOS
        ================================================================ */
     function coverOf(ev) {
-      return ev.capa_url || (ev.fotos && ev.fotos[0] && ev.fotos[0].url) || '';
+      return ev.fotos?.find(foto => foto.id === ev.capa_foto_id)?.url ||
+        ev.capa_url || ev.fotos?.[0]?.url || '';
     }
 
     function renderStats() {
@@ -284,12 +336,15 @@
         case 'delete-event': deleteEvent(state.editing && state.editing.ev, true); break;
         case 'delete-event-card': deleteEvent(ev, false); break;
         case 'toggle-pub':
+          if (el.disabled) break;
+          el.disabled = true;
           try {
             await RD.eventos.save({ ...ev, publicado: !ev.publicado });
             ev.publicado = !ev.publicado;
             renderEventos();
             toast(ev.publicado ? 'Momento publicado no site.' : 'Momento movido para rascunhos.');
           } catch (ex) { toast(ex.message, 'error'); }
+          finally { el.disabled = false; }
           break;
         case 'new-tema': openTema(null); break;
         case 'edit-tema': openTema(state.temas.find(t => String(t.id) === id)); break;
@@ -304,10 +359,10 @@
       if (!ok) return;
       try {
         if (!fromEditor || state.editing.persisted) {
-          await RD.eventos.remove({ ...ev, fotos: fromEditor ? state.editing.fotos : ev.fotos });
+          const limpouFotos = await RD.eventos.remove({ ...ev, fotos: fromEditor ? state.editing.fotos : ev.fotos });
         }
         if (fromEditor) { state.editing.dirty = false; $('#editor').close(); }
-        toast('Momento excluído.');
+          toast(limpouFotos ? 'Momento excluído.' : 'Momento excluído. A limpeza dos arquivos no Storage ficou pendente.', limpouFotos ? 'ok' : 'error');
         await reloadAll();
       } catch (ex) { toast(ex.message, 'error'); }
     }
@@ -324,7 +379,7 @@
       const base = ev ? JSON.parse(JSON.stringify(ev)) : {
         id: RD.utils.uid(), titulo: '', data: new Date().toISOString().slice(0, 10), tipo: 'palestra',
         cidade: '', local: '', publico: '', resumo: '', conteudo: '', temas_abordados: [], capa_url: '',
-        publicado: false, destaque: false, ordem: 0, fotos: []
+        publicado: false, destaque: false, ordem: Math.max(-1, ...state.eventos.map(item => item.ordem)) + 1, fotos: []
       };
       state.editing = { ev: base, fotos: base.fotos || [], isNew, persisted: !isNew, dirty: false };
 
@@ -355,6 +410,7 @@
     }
 
     async function closeEditor() {
+      if ($('#save-event-btn').disabled) return;
       if (state.editing && state.editing.dirty) {
         const ok = await confirmDialog('Sair sem salvar?', 'Existem alterações que ainda não foram salvas.', 'Sair sem salvar');
         if (!ok) return;
@@ -362,7 +418,13 @@
       editor.close();
     }
     editor.addEventListener('cancel', e => { e.preventDefault(); closeEditor(); });
-    editor.addEventListener('close', () => { state.editing = null; reloadAll(); });
+    editor.addEventListener('close', () => {
+      for (const foto of state.editing?.fotos || []) {
+        if (foto.url.startsWith('blob:')) URL.revokeObjectURL(foto.url);
+      }
+      state.editing = null;
+      reloadAll();
+    });
 
     function setDirty(v) {
       if (state.editing) state.editing.dirty = v;
@@ -399,17 +461,16 @@
 
     function validate() {
       if (!form.titulo.value.trim()) { toast('Informe o nome do momento (ex.: Currais Novos).', 'error'); form.titulo.focus(); return false; }
-      if (!form.data.value) { toast('Informe a data do evento.', 'error'); form.data.focus(); return false; }
       return true;
     }
 
     async function persistEvent({ silent } = {}) {
       const ed = state.editing;
-      const saved = await RD.eventos.save(readForm());
+      const row = readForm();
+      if (row.publicado && !coverOf({ ...row, fotos: ed.fotos })) throw new Error('Adicione uma foto antes de publicar.');
+      const saved = await RD.eventos.save(row, ed.fotos.map((foto, ordem) => ({ ...foto, ordem })));
       ed.ev = { ...ed.ev, ...saved };
       ed.persisted = true; ed.isNew = false;
-      // salva legendas e ordem das fotos
-      await RD.fotos.updateMany(ed.fotos.map((f, i) => ({ ...f, ordem: i })));
       $('#delete-event-btn').hidden = false;
       $('#editor-title').textContent = `Editar: ${ed.ev.titulo}`;
       setDirty(false);
@@ -418,7 +479,7 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!validate()) return;
+      if ($('#save-event-btn').disabled || !validate()) return;
       const btn = $('#save-event-btn');
       btn.disabled = true;
       try { await persistEvent(); }
@@ -434,7 +495,7 @@
     function updatePreview() {
       const ev = readForm();
       const d = fmt(ev.data);
-      const cover = ev.capa_url || (state.editing.fotos[0] && state.editing.fotos[0].url) || '';
+      const cover = coverOf({ ...ev, fotos: state.editing.fotos });
       const img = $('#pv-img');
       img.hidden = !cover; if (cover) img.src = cover;
       $('#pv-tipo').textContent = RD.TIPOS[ev.tipo] || '';
@@ -468,7 +529,7 @@
     /* ---------- Fotos ---------- */
     function renderPhotos(loadingCount = 0) {
       const ed = state.editing;
-      const cover = ed.ev.capa_url || (ed.fotos[0] && ed.fotos[0].url);
+      const cover = coverOf({ ...ed.ev, fotos: ed.fotos });
       $('#photos-count').textContent = plural(ed.fotos.length, 'foto', 'fotos');
       $('#photos').innerHTML = ed.fotos.map((f, i) => {
         const isCover = f.url === cover;
@@ -499,14 +560,19 @@
     async function handleFiles(fileList) {
       const files = [...fileList].filter(f => /^image\//.test(f.type));
       if (!files.length) { toast('Selecione arquivos de imagem.', 'error'); return; }
-      if (!validate()) { toast('Preencha nome e data antes de enviar as fotos.', 'error'); return; }
+      if (!state.editing || $('#save-event-btn').disabled || !validate()) return;
 
       const ed = state.editing;
       const prog = $('#upload-progress'), bar = $('#upload-bar'), txt = $('#upload-text');
       prog.hidden = false;
+      $('#save-event-btn').disabled = true;
       try {
         // garante que o evento exista no banco antes de vincular as fotos
-        if (!ed.persisted) await persistEvent({ silent: true });
+        if (!ed.persisted) {
+          ed.ev = await RD.eventos.save({ ...readForm(), publicado: false });
+          ed.persisted = true;
+          $('#delete-event-btn').hidden = false;
+        }
 
         let done = 0, failed = 0;
         for (const file of files) {
@@ -530,6 +596,7 @@
         toast('Erro no envio: ' + ex.message, 'error');
         renderPhotos();
       } finally {
+        $('#save-event-btn').disabled = false;
         setTimeout(() => { prog.hidden = true; bar.style.width = '0'; }, 800);
         $('#file-input').value = '';
       }
@@ -549,6 +616,7 @@
     }
 
     $('#photos').addEventListener('click', async e => {
+      if ($('#save-event-btn').disabled) return;
       const b = e.target.closest('button[data-photo]'); if (!b) return;
       const i = +b.closest('.photo').dataset.index;
       const ed = state.editing;
@@ -556,15 +624,21 @@
       switch (b.dataset.photo) {
         case 'left': movePhoto(i, i - 1); break;
         case 'right': movePhoto(i, i + 1); break;
-        case 'cover': ed.ev.capa_url = foto.url; setDirty(true); renderPhotos(); toast('Capa definida — lembre de salvar.'); break;
+        case 'cover': ed.ev.capa_foto_id = foto.id; setDirty(true); renderPhotos(); toast('Capa definida. Salve para aplicar.'); break;
         case 'delete': {
+          if (ed.ev.publicado && !ed.ev.capa_url && ed.fotos.length === 1) {
+            toast('Para remover a última foto, despublique o momento primeiro.', 'error');
+            return;
+          }
           const ok = await confirmDialog('Excluir esta foto?', 'A foto será removida do momento permanentemente.');
           if (!ok) return;
           try {
-            await RD.fotos.remove(foto);
+            const limpouArquivo = await RD.fotos.remove(foto);
             ed.fotos.splice(i, 1);
-            if (ed.ev.capa_url === foto.url) { ed.ev.capa_url = ''; setDirty(true); }
-            renderPhotos(); toast('Foto excluída.');
+            if (ed.ev.capa_foto_id === foto.id) { ed.ev.capa_foto_id = null; setDirty(true); }
+            if (foto.url.startsWith('blob:')) URL.revokeObjectURL(foto.url);
+            renderPhotos();
+            toast(limpouArquivo ? 'Foto excluída.' : 'Foto removida do álbum. A limpeza do arquivo no Storage ficou pendente.', limpouArquivo ? 'ok' : 'error');
           } catch (ex) { toast(ex.message, 'error'); }
         }
       }
@@ -610,21 +684,24 @@
         body.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="ic">${icon('mic')}</div><h3>Nenhum tema cadastrado</h3><p>Adicione os temas de palestras que aparecem no site.</p></div></td></tr>`;
         return;
       }
-      body.innerHTML = state.temas.map(t => `
+      const eixo = chave => state.eixos.find(item => item.chave === chave)?.nome || '';
+      const busca = normalizar($('#tema-busca').value);
+      const lista = state.temas.filter(tema => normalizar(tema.titulo + ' ' + eixo(tema.eixo)).includes(busca));
+      body.innerHTML = lista.map(t => `
         <tr>
           <td><span class="t-icon">${icon(t.icone || 'mic')}</span></td>
-          <td><div class="title">${esc(t.titulo)}</div><div class="sub">${esc(t.publico || '')}</div></td>
+          <td><div class="title">${esc(t.titulo)}</div><div class="sub">${esc(eixo(t.eixo) || t.publico || '')}</div></td>
           <td><span class="type-chip" data-tipo="${esc(t.categoria)}">${esc(RD.CATEGORIAS_TEMA[t.categoria] || t.categoria)}</span></td>
           <td class="sub">${esc(t.duracao || '—')}</td>
           <td>
             <span class="pill ${t.publicado ? 'pill--on' : 'pill--off'}">${t.publicado ? 'Publicado' : 'Oculto'}</span>
-            ${t.destaque ? '<span class="pill pill--gold">Destaque</span>' : ''}
+            ${t.principal ? '<span class="pill pill--gold">Palestra principal</span>' : t.destaque ? '<span class="pill pill--gold">Destaque</span>' : ''}
           </td>
           <td><div class="row-actions">
             <button class="icon-btn" data-action="edit-tema" data-id="${esc(t.id)}" aria-label="Editar ${esc(t.titulo)}">${icon('edit')}</button>
             <button class="icon-btn" data-action="delete-tema" data-id="${esc(t.id)}" aria-label="Excluir ${esc(t.titulo)}">${icon('trash')}</button>
           </div></td>
-        </tr>`).join('');
+        </tr>`).join('') || '<tr><td colspan="6">Nenhum tema corresponde à busca.</td></tr>';
     }
 
     const temaDialog = $('#tema-dialog'), temaForm = $('#tema-form');
@@ -634,6 +711,11 @@
       temaForm.titulo.value = t ? t.titulo : '';
       temaForm.resumo.value = t ? t.resumo || '' : '';
       temaForm.categoria.value = t ? t.categoria : 'palestra';
+      $('#tm-eixo').replaceChildren(new Option('Sem eixo', ''), ...state.eixos.map(item => new Option(item.nome, item.chave)));
+      temaForm.eixo.value = t?.eixo || '';
+      temaForm.ordem.value = t?.ordem ?? Math.max(-1, ...state.temas.map(item => item.ordem)) + 1;
+      temaForm.principal.checked = !!t?.principal;
+      atualizarPrincipal();
       temaForm.publico.value = t ? t.publico || '' : '';
       temaForm.duracao.value = t ? t.duracao || '' : '';
       temaForm.formato.value = t ? t.formato || '' : '';
@@ -644,24 +726,36 @@
       temaDialog.showModal();
       temaForm.titulo.focus();
     }
+    function atualizarPrincipal() {
+      temaForm.principal.disabled = temaForm.categoria.value !== 'palestra';
+      if (temaForm.principal.disabled) temaForm.principal.checked = false;
+    }
+    temaForm.categoria.addEventListener('change', atualizarPrincipal);
+    $('#tema-busca').addEventListener('input', renderTemas);
     $$('[data-close]', temaDialog).forEach(b => b.addEventListener('click', () => temaDialog.close()));
     temaForm.addEventListener('submit', async e => {
       e.preventDefault();
       if (!temaForm.titulo.value.trim()) { toast('Informe o título do tema.', 'error'); temaForm.titulo.focus(); return; }
+      if (!temaForm.ordem.reportValidity()) return;
       const t = state.temaEditing;
       const row = {
         ...(t || {}),
         titulo: temaForm.titulo.value.trim(),
         resumo: temaForm.resumo.value.trim(),
         categoria: temaForm.categoria.value,
+        eixo: temaForm.eixo.value || null,
+        principal: temaForm.principal.checked,
         publico: temaForm.publico.value.trim(),
         duracao: temaForm.duracao.value.trim(),
         formato: temaForm.formato.value.trim(),
         icone: (temaForm.querySelector('input[name="icone"]:checked') || {}).value || 'mic',
         publicado: temaForm.publicado.checked,
         destaque: temaForm.destaque.checked,
-        ordem: t ? t.ordem : state.temas.length + 1
+        ordem: temaForm.ordem.valueAsNumber
       };
+      const botao = temaForm.querySelector('button[type="submit"]');
+      if (botao.disabled) return;
+      botao.disabled = true;
       try {
         await RD.temas.save(row);
         temaDialog.close();
@@ -669,6 +763,7 @@
         renderTemas();
         toast('Tema salvo.');
       } catch (ex) { toast(ex.message, 'error'); }
+      finally { botao.disabled = false; }
     });
 
     async function deleteTema(t) {
@@ -678,6 +773,117 @@
       try { await RD.temas.remove(t); state.temas = await RD.temas.list(); renderTemas(); toast('Tema excluído.'); }
       catch (ex) { toast(ex.message, 'error'); }
     }
+
+    const normalizar = valor => valor.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    const seletorEixo = $('#eixo-chave');
+    function escolherEixo() {
+      const eixo = state.eixos.find(item => item.chave === seletorEixo.value);
+      $('#eixo-nome').value = eixo.nome;
+      $('#eixo-ordem').value = eixo.ordem;
+      $('#eixo-publicado').checked = eixo.publicado;
+    }
+    seletorEixo.addEventListener('change', escolherEixo);
+    $('#editar-eixos').addEventListener('click', () => {
+      if (!state.eixos.length) return;
+      seletorEixo.replaceChildren(...state.eixos.map(eixo => new Option(eixo.nome, eixo.chave)));
+      escolherEixo();
+      $('#eixo-dialog').showModal();
+    });
+    $('#eixo-form').addEventListener('submit', async evento => {
+      evento.preventDefault();
+      const botao = evento.submitter;
+      if (botao.disabled) return;
+      botao.disabled = true;
+      try {
+        await RD.eixos.save(seletorEixo.value, {
+          nome: $('#eixo-nome').value.trim(), ordem: $('#eixo-ordem').valueAsNumber,
+          publicado: $('#eixo-publicado').checked
+        });
+        state.eixos = await RD.eixos.list();
+        $('#eixo-dialog').close();
+        renderTemas();
+        toast('Eixo salvo.');
+      } catch (erro) { toast(erro.message, 'error'); }
+      finally { botao.disabled = false; }
+    });
+
+    const seletorSecao = $('#texto-secao');
+    const secoesPublicaveis = new Set(['inicio', 'sobre', 'temas', 'como-funciona', 'diferenciais',
+      'momentos', 'trajetoria', 'pesquisa', 'publicacoes', 'acessibilidade', 'contato']);
+    let secoes = [], campos = [], chaveCampo = '';
+    let consulta = 0;
+    async function carregarSecoes() {
+      if (secoes.length) return;
+      secoes = await RD.conteudo.secoes();
+      seletorSecao.replaceChildren(...secoes.map(secao => new Option(secao.nome, secao.chave)));
+      seletorSecao.value = secoes.some(secao => secao.chave === 'sobre') ? 'sobre' : secoes[0]?.chave || '';
+      await carregarCampos();
+    }
+    async function carregarCampos() {
+      const chave = seletorSecao.value;
+      const versao = ++consulta;
+      const secao = secoes.find(item => item.chave === chave);
+      $('#texto-publicacao').hidden = !secoesPublicaveis.has(chave);
+      $('#texto-publicado').checked = !!secao?.publicado;
+      campos = [];
+      renderCampos();
+      if (!chave) return;
+      const dados = await RD.conteudo.campos(chave);
+      if (versao !== consulta) return;
+      campos = dados;
+      renderCampos();
+    }
+    function renderCampos() {
+      const busca = normalizar($('#texto-busca').value);
+      const filtrados = campos.filter(({ rotulo, chave, valor }) => normalizar([rotulo, chave, valor].join(' ')).includes(busca));
+      $('#texto-corpo').innerHTML = filtrados.map(({ rotulo, chave, valor }) =>
+        `<tr><td><strong>${esc(rotulo)}</strong><div class="sub">${esc(chave)}</div></td>
+        <td class="texto-valor">${esc(valor)}</td><td><button type="button" class="btn btn--ghost" data-campo="${esc(chave)}">Editar</button></td></tr>`
+      ).join('') || '<tr><td colspan="3">Nenhum campo para exibir.</td></tr>';
+    }
+    seletorSecao.addEventListener('change', () => carregarCampos().catch(erro => toast(erro.message, 'error')));
+    $('#texto-busca').addEventListener('input', renderCampos);
+    $('#texto-publicado').addEventListener('change', async evento => {
+      const controle = evento.target;
+      const secao = secoes.find(item => item.chave === seletorSecao.value);
+      const publicado = controle.checked;
+      controle.disabled = true;
+      seletorSecao.disabled = true;
+      try {
+        await RD.conteudo.publicar(secao.chave, publicado);
+        secao.publicado = publicado;
+        toast(publicado ? 'Seção publicada.' : 'Seção ocultada.');
+      } catch (erro) {
+        controle.checked = secao.publicado;
+        toast(erro.message, 'error');
+      } finally {
+        controle.disabled = false;
+        seletorSecao.disabled = false;
+      }
+    });
+    $('#texto-corpo').addEventListener('click', evento => {
+      const botao = evento.target.closest('[data-campo]');
+      if (!botao) return;
+      const campo = campos.find(item => item.chave === botao.dataset.campo);
+      chaveCampo = campo.chave;
+      $('#campo-titulo').textContent = 'Editar ' + campo.rotulo.toLowerCase();
+      $('#campo-valor').value = campo.valor;
+      $('#campo-dialog').showModal();
+    });
+    $('#campo-form').addEventListener('submit', async evento => {
+      evento.preventDefault();
+      const botao = evento.submitter;
+      if (botao.disabled) return;
+      botao.disabled = true;
+      try {
+        await RD.conteudo.salvarCampo(chaveCampo, $('#campo-valor').value);
+        $('#campo-dialog').close();
+        await carregarCampos();
+        toast('Campo salvo.');
+      } catch (erro) { toast(erro.message, 'error'); }
+      finally { botao.disabled = false; }
+    });
+    for (const botao of $$('[data-fechar]')) botao.addEventListener('click', () => botao.closest('dialog').close());
 
     // Aviso ao fechar a aba com alterações pendentes
     addEventListener('beforeunload', e => { if (state.editing && state.editing.dirty) { e.preventDefault(); e.returnValue = ''; } });
