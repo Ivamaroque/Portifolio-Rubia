@@ -278,14 +278,19 @@
   /* ------------------------------------------------------------------ */
   function createSupabaseAdapter(client) {
     const BUCKET = CFG.storageBucket || 'momentos';
+    const T = Object.assign({ eventos: 'eventos', fotos: 'evento_fotos', temas: 'temas' }, CFG.tables || {});
     const check = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
+    async function isAdmin() {
+      if (!CFG.adminCheckRpc) return true;
+      const { data, error } = await client.rpc(CFG.adminCheckRpc);
+      return !error && !!data;
+    }
 
     return {
       auth: {
         async signIn(email, password) {
           const data = check(await client.auth.signInWithPassword({ email, password }));
-          const isAdmin = check(await client.rpc('is_admin'));
-          if (!isAdmin) {
+          if (!(await isAdmin())) {
             await client.auth.signOut();
             throw new Error('Este usuário não tem permissão de administrador.');
           }
@@ -295,8 +300,7 @@
         async getUser() {
           const { data } = await client.auth.getSession();
           if (!data.session) return null;
-          const { data: isAdmin } = await client.rpc('is_admin');
-          return isAdmin ? data.session.user : null;
+          return (await isAdmin()) ? data.session.user : null;
         },
         async resetPassword(email) {
           const redirectTo = location.href.split('#')[0];
@@ -306,7 +310,7 @@
 
       eventos: {
         async list({ publicados } = {}) {
-          let q = client.from('eventos').select('*, fotos:evento_fotos(*)').order('data', { ascending: false, nullsFirst: false });
+          let q = client.from(T.eventos).select(`*, fotos:${T.fotos}(*)`).order('data', { ascending: false, nullsFirst: false });
           if (publicados) q = q.eq('publicado', true);
           const data = check(await q);
           return sortEventos(data.map(e => ({ ...e, fotos: sortFotos(e.fotos) })));
@@ -314,12 +318,12 @@
         async save(ev) {
           const row = pick(ev, EVENTO_FIELDS);
           row.id = row.id || uid();
-          return check(await client.from('eventos').upsert(row).select().single());
+          return check(await client.from(T.eventos).upsert(row).select().single());
         },
         async remove(ev) {
           const paths = (ev.fotos || []).map(f => f.storage_path).filter(Boolean);
           if (paths.length) await client.storage.from(BUCKET).remove(paths);
-          check(await client.from('eventos').delete().eq('id', ev.id));
+          check(await client.from(T.eventos).delete().eq('id', ev.id));
         }
       },
 
@@ -332,32 +336,32 @@
           }));
           const url = client.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
           const row = { evento_id: eventoId, url, storage_path: path, legenda: '', largura: img.width, altura: img.height, ordem };
-          return check(await client.from('evento_fotos').insert(row).select().single());
+          return check(await client.from(T.fotos).insert(row).select().single());
         },
         async updateMany(fotos) {
           if (!fotos.length) return;
           const rows = fotos.map(f => pick(f, FOTO_FIELDS));
-          check(await client.from('evento_fotos').upsert(rows));
+          check(await client.from(T.fotos).upsert(rows));
         },
         async remove(foto) {
           if (foto.storage_path) await client.storage.from(BUCKET).remove([foto.storage_path]);
-          check(await client.from('evento_fotos').delete().eq('id', foto.id));
+          check(await client.from(T.fotos).delete().eq('id', foto.id));
         }
       },
 
       temas: {
         async list({ publicados } = {}) {
-          let q = client.from('temas').select('*').order('ordem', { ascending: true });
+          let q = client.from(T.temas).select('*').order('ordem', { ascending: true });
           if (publicados) q = q.eq('publicado', true);
           return check(await q);
         },
         async save(tema) {
           const row = pick(tema, TEMA_FIELDS);
           row.id = row.id || uid();
-          return check(await client.from('temas').upsert(row).select().single());
+          return check(await client.from(T.temas).upsert(row).select().single());
         },
         async remove(tema) {
-          check(await client.from('temas').delete().eq('id', tema.id));
+          check(await client.from(T.temas).delete().eq('id', tema.id));
         }
       }
     };
