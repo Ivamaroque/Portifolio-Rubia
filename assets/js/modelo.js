@@ -10,7 +10,7 @@
   const esc = (str = '') => String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   const icon = (name, extra = '') => `<svg class="icon ${extra}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const waLink = (msg) => `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`;
-  const DEFAULT_WA_MSG = 'Olá, Rúbia! Conheci seu trabalho pelo site e gostaria de conversar sobre uma palestra, formação ou assessoria em educação especial inclusiva.';
+  const DEFAULT_WA_MSG = 'Olá, Rúbia! Conheci seu trabalho pelo site e gostaria de conversar sobre uma palestra, um workshop ou uma formação em educação especial inclusiva.';
   function toast(msg) {
     const t = $('#toast'); t.textContent = msg; t.classList.add('is-visible');
     clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('is-visible'), 3200);
@@ -76,7 +76,7 @@
   document.addEventListener('click', e => {
     const cta = e.target.closest('.theme-card__cta');
     if (!cta) return;
-    const map = { palestra: 'Palestra', workshop: 'Workshop', formacao: 'Curso de formação', assessoria: 'Assessoria / consultoria' };
+    const map = { palestra: 'Palestra', workshop: 'Workshop', formacao: 'Curso de formação' };
     $('#f-tema').value = cta.dataset.tema;
     $('#f-tipo').value = map[cta.dataset.formato] || 'Palestra';
     setTimeout(() => $('#f-nome').focus({ preventScroll: true }), 600);

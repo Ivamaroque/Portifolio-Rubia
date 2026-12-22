@@ -35,7 +35,7 @@ Para publicar, sirva `index.html`, `admin.html` e a pasta `assets/` completa. In
 | `portfolio_secoes` | Seções editoriais e controle de publicação |
 | `portfolio_campos` | Textos, endereços de links e imagens, metadados e rótulos, agrupados pela seção |
 | `portfolio_eixos` | Eixos temáticos exibidos no filtro |
-| `temas` | Palestras, workshops, formações e assessorias, com ordenação, destaque e palestra principal |
+| `temas` | Palestras, workshops e formações, com ordenação, destaque e palestra principal |
 | `momentos` | Galeria, legendas, categorias, datas e endereços das imagens |
 | `evento_fotos` | Fotos dos álbuns, legendas, dimensões e ordem |
 
@@ -51,6 +51,6 @@ O painel edita momentos e álbuns, temas, eixos e os textos de cada seção. As 
 
 As permissões, o bucket privado e as funções de gravação estão em `supabase/migrations/`. A lista de e-mails autorizados fica na tabela privada `portfolio_privado.administradores` do projeto. Mantenha a confirmação por e-mail ativada no Supabase Auth.
 
-Em **Authentication → URL Configuration**, cadastre a URL oficial do site e libere as URLs do painel para os links de confirmação e recuperação de senha, incluindo o endereço local usado em desenvolvimento.
+Em **Authentication → URL Configuration** no Supabase, defina a **Site URL** como `https://rubiadantas.com.br`. Em **Redirect URLs**, autorize `https://rubiadantas.com.br/admin.html` para confirmação e `https://rubiadantas.com.br/admin.html?recuperar=1` para recuperação de senha. Solicite um novo link após alterar a configuração.
 
 Para entregar e-mails fora da equipe do projeto, configure [SMTP personalizado](https://supabase.com/docs/guides/auth/auth-smtp). Sem SMTP, um responsável pelo projeto pode criar o usuário confirmado em **Authentication → Users → Add user → Create new user** e definir a senha diretamente no painel do Supabase.

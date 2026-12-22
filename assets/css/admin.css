@@ -161,7 +161,6 @@ h1, h2, h3, h4 { font-family: var(--font-ui); color: var(--navy-deep); line-heig
 .type-chip { align-self: flex-start; font-family: var(--font-ui); font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; padding: .25rem .6rem; border-radius: 999px; background: var(--sky-soft); color: var(--navy); }
 .type-chip[data-tipo="formacao"] { background: var(--gold-soft); color: #9a6b1c; }
 .type-chip[data-tipo="workshop"] { background: var(--mint-soft); color: var(--teal); }
-.type-chip[data-tipo="assessoria"] { background: var(--rose-soft); color: #b2403e; }
 .type-chip[data-tipo="evento"], .type-chip[data-tipo="outro"] { background: var(--surface-2); color: var(--muted); }
 .ev-card__body h3 { font-size: 1.12rem; }
 .ev-card__meta { display: flex; align-items: center; gap: .35rem; font-size: .88rem; color: var(--muted); }

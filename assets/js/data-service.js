@@ -27,15 +27,13 @@
     palestra: 'Palestra',
     formacao: 'Formação',
     workshop: 'Workshop',
-    assessoria: 'Assessoria',
     evento: 'Evento',
     outro: 'Outro'
   };
   const CATEGORIAS_TEMA = {
     palestra: 'Palestra',
     workshop: 'Workshop',
-    formacao: 'Formação',
-    assessoria: 'Assessoria'
+    formacao: 'Formação'
   };
   const ICONES = ['mic', 'chat', 'scale', 'puzzle', 'hand', 'layers', 'users', 'eye', 'compass', 'target', 'brain', 'book', 'grad'];
   const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -162,8 +160,8 @@
       { categoria: 'workshop', icone: 'layers', titulo: 'Desenho Universal para Aprendizagem (DUA) no planejamento', resumo: 'Como planejar aulas acessíveis desde o início, beneficiando todos os estudantes da turma.', publico: 'Coordenadores e professores', duracao: '3h – 4h', formato: 'Presencial ou on-line' },
       { categoria: 'formacao', icone: 'users', destaque: true, titulo: 'Formação colaborativa em Educação Especial', resumo: 'Percurso formativo que conecta fundamentos, recursos e os desafios vividos no cotidiano escolar, em parceria entre educação e saúde.', publico: 'Redes de ensino', duracao: '20h – 40h', formato: 'Módulos presenciais e on-line' },
       { categoria: 'formacao', icone: 'eye', titulo: 'Acessibilidade comunicacional e audiodescrição', resumo: 'Introdução à audiodescrição, legendagem e acessibilidade em materiais e eventos escolares.', publico: 'Profissionais da educação', duracao: '8h – 12h', formato: 'Presencial ou on-line' },
-      { categoria: 'assessoria', icone: 'compass', titulo: 'Assessoria para redes e secretarias de educação', resumo: 'Apoio à construção e implementação de ações de educação especial inclusiva em redes, secretarias e instituições.', publico: 'Gestores públicos', duracao: 'Sob demanda', formato: 'Acompanhamento contínuo' },
-      { categoria: 'assessoria', icone: 'target', titulo: 'Mentoria para equipes técnicas', resumo: 'Acompanhamento de equipes de secretarias para diagnóstico, planejamento e fortalecimento de políticas inclusivas.', publico: 'Equipes técnicas', duracao: 'Encontros mensais', formato: 'Híbrido' }
+      { categoria: 'formacao', icone: 'compass', titulo: 'Formação para redes e secretarias de educação', resumo: 'Formação para planejar e implementar ações de educação especial inclusiva em redes, secretarias e instituições.', publico: 'Gestores públicos', duracao: 'Sob demanda', formato: 'Acompanhamento contínuo' },
+      { categoria: 'formacao', icone: 'target', titulo: 'Mentoria para equipes técnicas', resumo: 'Acompanhamento de equipes de secretarias para diagnóstico, planejamento e fortalecimento de políticas inclusivas.', publico: 'Equipes técnicas', duracao: 'Encontros mensais', formato: 'Híbrido' }
     ].map((t, i) => ({ id: `00000000-0000-4000-8000-1000000000${String(i + 1).padStart(2, '0')}`, publicado: true, destaque: false, ordem: i + 1, ...t }))
   };
 
@@ -181,8 +179,18 @@
       try {
         const d = JSON.parse(localStorage.getItem(KEY));
         if (d && Array.isArray(d.eventos)) {
-          for (const evento of d.eventos) evento.capa_url = webp(evento.capa_url);
+          for (const evento of d.eventos) {
+            evento.capa_url = webp(evento.capa_url);
+            if (evento.tipo === 'assessoria') evento.tipo = 'formacao';
+          }
           for (const foto of d.fotos) foto.url = webp(foto.url);
+          for (const tema of d.temas) {
+            if (tema.categoria === 'assessoria') tema.categoria = 'formacao';
+            if (tema.titulo === 'Assessoria para redes e secretarias de educação') {
+              tema.titulo = 'Formação para redes e secretarias de educação';
+              tema.resumo = 'Formação para planejar e implementar ações de educação especial inclusiva em redes, secretarias e instituições.';
+            }
+          }
           return d;
         }
       } catch (e) { /* ignora */ }
