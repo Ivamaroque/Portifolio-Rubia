@@ -1,7 +1,170 @@
 [hidden] { display: none !important; }
 #portfolio-page { overflow-x: clip; overflow-wrap: anywhere; }
-#portfolio-status { padding: 2rem 1rem; text-align: center; }
-#portfolio-status button { display: inline-block; margin-left: .5rem; text-decoration: underline; }
+
+/* ---------- Tela de carregamento ---------- */
+.portfolio-loader {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(640px 420px at 80% 15%, rgba(108,194,184,.22), transparent 65%),
+    radial-gradient(560px 380px at 18% 85%, rgba(228,184,91,.20), transparent 65%),
+    var(--bg-warm);
+}
+.portfolio-loader__card {
+  width: min(100%, 340px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  padding: 2.4rem 2rem;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  animation: loaderIn .45s var(--ease) both;
+}
+.portfolio-loader__emblem {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+}
+.portfolio-loader__emblem img {
+  position: relative;
+  z-index: 2;
+  width: 50px;
+  height: auto;
+  animation: loaderPulse 2s ease-in-out infinite;
+}
+.portfolio-loader__ripple {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(108,194,184,.28), rgba(228,184,91,.12) 60%, transparent 72%);
+  animation: loaderRipple 2s ease-out infinite;
+}
+.portfolio-loader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3.5px solid transparent;
+  border-top-color: var(--navy);
+  border-right-color: var(--teal-light);
+  border-bottom-color: var(--gold);
+  animation: loaderSpin 1s linear infinite;
+}
+.portfolio-loader__ring--inner {
+  inset: 10px;
+  border-width: 3px;
+  border-top-color: var(--coral);
+  border-right-color: transparent;
+  border-bottom-color: var(--teal);
+  border-left-color: transparent;
+  animation: loaderSpinReverse 1.35s linear infinite;
+}
+.portfolio-loader__text strong {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--heading);
+  letter-spacing: -.02em;
+}
+.portfolio-loader__text span {
+  display: block;
+  margin-top: .25rem;
+  font-size: .95rem;
+  color: var(--text-muted);
+}
+.portfolio-loader__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  height: 16px;
+}
+.portfolio-loader__dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: loaderBounce .9s ease-in-out infinite;
+}
+.portfolio-loader__dots span:nth-child(2) {
+  background: var(--gold);
+  animation-delay: .15s;
+}
+.portfolio-loader__dots span:nth-child(3) {
+  background: var(--coral);
+  animation-delay: .3s;
+}
+.portfolio-loader__bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.portfolio-loader__bar span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--navy), var(--teal-light), var(--gold), var(--coral));
+  animation: loaderSlide 1.25s ease-in-out infinite;
+}
+.portfolio-loader.is-error .portfolio-loader__ring,
+.portfolio-loader.is-error .portfolio-loader__ring--inner,
+.portfolio-loader.is-error .portfolio-loader__ripple,
+.portfolio-loader.is-error .portfolio-loader__emblem img {
+  animation: none;
+}
+.portfolio-loader.is-error .portfolio-loader__ring {
+  border-color: var(--rose-soft);
+  border-top-color: var(--coral);
+}
+.portfolio-loader.is-error .portfolio-loader__ring--inner,
+.portfolio-loader.is-error .portfolio-loader__dots,
+.portfolio-loader.is-error .portfolio-loader__bar {
+  display: none;
+}
+.portfolio-loader__retry {
+  margin-top: .25rem;
+  padding: .75rem 1.5rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: .92rem;
+  box-shadow: 0 8px 20px rgba(23,74,104,.24);
+  transition: transform .2s var(--ease), background .2s;
+}
+.portfolio-loader__retry:hover {
+  background: var(--navy-deep);
+  transform: translateY(-2px);
+}
+@keyframes loaderSpin { to { transform: rotate(360deg); } }
+@keyframes loaderSpinReverse { to { transform: rotate(-360deg); } }
+@keyframes loaderPulse { 50% { transform: scale(.93); opacity: .9; } }
+@keyframes loaderRipple {
+  0%   { transform: scale(.85); opacity: .9; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+@keyframes loaderBounce {
+  0%, 80%, 100% { transform: translateY(0) scale(.85); opacity: .65; }
+  40% { transform: translateY(-7px) scale(1.1); opacity: 1; }
+}
+@keyframes loaderSlide {
+  0%   { transform: translateX(-110%); }
+  100% { transform: translateX(250%); }
+}
+@keyframes loaderIn {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+}
 /* =============================================================
    DESIGN TOKENS — cores originais da marca preservadas
    ============================================================= */

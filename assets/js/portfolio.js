@@ -327,11 +327,19 @@ async function iniciar() {
   } catch (erro) {
     console.error('Erro ao carregar o portfólio:', erro);
     const estado = $('#portfolio-status');
-    estado.textContent = 'Não foi possível carregar o portfólio. ';
+    estado.classList.add('is-error');
+    const textoEl = $('.portfolio-loader__text', estado);
+    if (textoEl) {
+      textoEl.innerHTML = '<strong>Não foi possível carregar o portfólio</strong><span>Verifique sua conexão e tente novamente.</span>';
+    } else {
+      estado.textContent = 'Não foi possível carregar o portfólio. ';
+    }
     const tentar = document.createElement('button');
+    tentar.type = 'button';
+    tentar.className = 'portfolio-loader__retry';
     tentar.textContent = 'Tentar novamente';
     tentar.addEventListener('click', () => location.reload());
-    estado.append(tentar);
+    ($('.portfolio-loader__card', estado) || estado).append(tentar);
   }
 }
 
