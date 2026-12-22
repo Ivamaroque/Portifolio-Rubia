@@ -1,4 +1,5 @@
-import { carregarPortfolio } from './portfolio-dados.js';
+import { carregarPortfolio } from './portfolio-api.js';
+import { carregarTemplate, montarPagina, urlPublica } from './portfolio-view.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -155,14 +156,6 @@ function configurarContato(texto) {
   const linkWhatsapp = mensagem => `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
   const formatarData = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
   for (const link of $$('[data-wa]')) link.href = linkWhatsapp(texto('mensagem-whatsapp'));
-  let timer;
-  function aviso(mensagem) {
-    const toast = $('#toast');
-    toast.textContent = mensagem;
-    toast.classList.add('is-visible');
-    clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
-  }
   $('#invite-form').addEventListener('submit', evento => {
     evento.preventDefault();
     const dados = new FormData(evento.currentTarget);
@@ -176,11 +169,6 @@ function configurarContato(texto) {
     const mensagem = [texto('mensagem-convite'), linhas.join('\n'), dados.get('mensagem')?.trim()]
       .filter(Boolean).join('\n\n');
     window.open(linkWhatsapp(mensagem), '_blank', 'noopener');
-  });
-
-  $('#admin-link').addEventListener('click', evento => {
-    evento.preventDefault();
-    aviso(texto('admin-em-breve'));
   });
 }
 
@@ -284,10 +272,16 @@ function configurarAcessibilidade(texto) {
 
 async function iniciar() {
   try {
-    const { texto, temas, momentos, eixos } = await carregarPortfolio();
+    const [dados, fragmento] = await Promise.all([carregarPortfolio(), carregarTemplate()]);
+    const { campos, secoesPublicadas, temas, momentos, eixos } = dados;
+    const texto = chave => campos.get(`interface-${chave}`) ?? '';
+    const momentosVisiveis = momentos
+      .map(momento => ({ ...momento, imagem_url: urlPublica(momento.imagem_url) }))
+      .filter(momento => momento.imagem_url);
+    montarPagina(fragmento, campos, secoesPublicadas);
     $('#year').textContent = new Date().getFullYear();
     configurarTemas(temas, eixos, texto);
-    configurarGaleria(momentos, texto);
+    configurarGaleria(momentosVisiveis, texto);
     configurarContato(texto);
     configurarAcessibilidade(texto);
     configurarNavegacao(texto);

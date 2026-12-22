@@ -25,7 +25,7 @@ window.SITE_CONFIG = {
   adminCheckRpc: '',
 
   whatsapp: '5584987700764',
-  siteUrl: 'modelo.html',
+  siteUrl: 'index.html',
   adminUrl: 'admin.html',
 
   // Qualidade das fotos enviadas (redimensionadas no navegador antes do upload)

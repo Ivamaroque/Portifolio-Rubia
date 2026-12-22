@@ -146,8 +146,8 @@
       }
     ],
     fotos: [
-      { id: '00000000-0000-4000-8000-000000000011', evento_id: SEED_EVENTO_ID, url: 'assets/images/rubia-hero.png', storage_path: null, legenda: 'Rúbia Dantas durante a palestra', ordem: 0 },
-      { id: '00000000-0000-4000-8000-000000000012', evento_id: SEED_EVENTO_ID, url: 'assets/images/rubia-sub-hero.png', storage_path: null, legenda: 'Momento com os participantes', ordem: 1 }
+      { id: '00000000-0000-4000-8000-000000000011', evento_id: SEED_EVENTO_ID, url: 'assets/images/rubia-hero.webp', storage_path: null, legenda: 'Rúbia Dantas durante a palestra', ordem: 0 },
+      { id: '00000000-0000-4000-8000-000000000012', evento_id: SEED_EVENTO_ID, url: 'assets/images/rubia-sub-hero.webp', storage_path: null, legenda: 'Momento com os participantes', ordem: 1 }
     ],
     temas: [
       { categoria: 'palestra', icone: 'chat', destaque: true, titulo: 'Comunicação Alternativa na escola: dar voz para incluir', resumo: 'Como a CAA amplia a participação de estudantes com necessidades complexas de comunicação e o papel de cada profissional nesse processo.', publico: 'Professores e gestores', duracao: '1h30 – 2h', formato: 'Presencial ou on-line' },
@@ -168,11 +168,18 @@
   function createLocalAdapter() {
     const KEY = 'rd-db-v1';
     const SESSION = 'rd-demo-session';
+    const webp = url => typeof url === 'string'
+      ? url.replace(/^(assets\/images\/rubia-(?:sub-)?hero)\.png$/, '$1.webp')
+      : url;
 
     function load() {
       try {
         const d = JSON.parse(localStorage.getItem(KEY));
-        if (d && Array.isArray(d.eventos)) return d;
+        if (d && Array.isArray(d.eventos)) {
+          for (const evento of d.eventos) evento.capa_url = webp(evento.capa_url);
+          for (const foto of d.fotos) foto.url = webp(foto.url);
+          return d;
+        }
       } catch (e) { /* ignora */ }
       const fresh = JSON.parse(JSON.stringify(SEED));
       persist(fresh);
